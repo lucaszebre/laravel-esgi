@@ -15,6 +15,7 @@ cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite        # Windows: type nul > database\database.sqlite
 php artisan migrate --seed
+php artisan storage:link              # serves uploaded recipe photos
 npm install && npm run build
 php artisan serve                      # http://localhost:8000
 ```
