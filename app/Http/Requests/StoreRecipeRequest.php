@@ -45,7 +45,7 @@ class StoreRecipeRequest extends FormRequest
 
             'ingredients' => ['required', 'array', 'min:1', 'max:30'],
             'ingredients.*.name' => ['required', 'string', 'max:60', 'distinct:ignore_case'],
-            'ingredients.*.quantity' => ['required', 'numeric', 'gt:0', 'max:99999'],
+            'ingredients.*.quantity' => ['required', 'numeric', 'min:0.01', 'max:99999'], // column is decimal(8,2)
             'ingredients.*.unit' => ['required', Rule::enum(Unit::class)],
         ];
     }
@@ -58,7 +58,7 @@ class StoreRecipeRequest extends FormRequest
             'ingredients.*.name.required' => 'Each ingredient needs a name.',
             'ingredients.*.name.distinct' => 'This ingredient is listed twice.',
             'ingredients.*.quantity.required' => 'Each ingredient needs a quantity.',
-            'ingredients.*.quantity.gt' => 'The quantity must be more than 0.',
+            'ingredients.*.quantity.min' => 'The quantity must be at least 0.01.',
         ];
     }
 
