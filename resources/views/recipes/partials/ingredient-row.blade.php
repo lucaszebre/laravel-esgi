@@ -2,7 +2,7 @@
 <div>
     <div class="flex gap-2">
         <input name="ingredients[{{ $i }}][name]" value="{{ $row['name'] ?? '' }}" list="ingredient-names" placeholder="Ingredient" aria-label="Ingredient" maxlength="60" class="{{ $input }} min-w-0 flex-1">
-        <input name="ingredients[{{ $i }}][quantity]" value="{{ $row['quantity'] ?? '' }}" type="number" step="any" min="0" placeholder="Qty" aria-label="Quantity" class="{{ $input }} w-20">
+        <input name="ingredients[{{ $i }}][quantity]" value="{{ $row['quantity'] ?? '' }}" type="number" step="0.01" min="0.01" placeholder="Qty" aria-label="Quantity" class="{{ $input }} w-20">
         <select name="ingredients[{{ $i }}][unit]" aria-label="Unit" class="{{ $input }}">
             @foreach ($units as $unit)
                 <option value="{{ $unit->value }}" @selected(($row['unit'] ?? 'g') === $unit->value)>{{ $unit->value }}</option>
