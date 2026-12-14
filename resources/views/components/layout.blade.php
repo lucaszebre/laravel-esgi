@@ -19,6 +19,13 @@
             <div class="flex items-center gap-4 text-sm">
                 @auth
                     <a href="{{ route('recipes.create') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">New recipe</a>
+                    @php($unread = auth()->user()->unreadNotifications()->count())
+                    <a href="{{ route('notifications.index') }}" class="relative text-stone-600 hover:text-stone-900" aria-label="Notifications ({{ $unread }} unread)">
+                        Notifications
+                        @if ($unread)
+                            <span class="ml-1 rounded-full bg-amber-500 px-1.5 py-0.5 text-xs font-semibold text-white">{{ $unread }}</span>
+                        @endif
+                    </a>
                     <span class="text-stone-600">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

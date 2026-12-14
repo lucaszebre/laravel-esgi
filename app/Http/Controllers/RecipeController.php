@@ -69,6 +69,7 @@ class RecipeController extends Controller
             'recipe' => $recipe,
             'averageRating' => $reviews->avg('rating'),
             'ratingBreakdown' => $ratingBreakdown,
+            'userReview' => $reviews->firstWhere('user_id', auth()->id()), // null for guests
             'related' => $related,
         ]);
     }
