@@ -17,6 +17,20 @@
         </dl>
     </header>
 
+    @auth
+        @php
+            $isFavorite = auth()->user()->favorites->contains('id', $recipe->id);
+        @endphp
+
+        <form method="POST" action="{{ route('recipes.favorite', $recipe) }}" class="mt-4">
+            @csrf
+            <button type="submit"
+                    class="rounded-md border border-stone-300 px-4 py-2 text-sm hover:bg-stone-100">
+                {{ $isFavorite ? '♥ Remove from favorites' : '♡ Add to favorites' }}
+            </button>
+        </form>
+    @endauth
+
     <div class="mt-8 grid gap-8 md:grid-cols-3">
         <section class="rounded-lg border border-stone-200 bg-white p-5">
             <h2 class="font-semibold">Ingredients</h2>
