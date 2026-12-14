@@ -4,7 +4,7 @@
     <form method="GET" action="{{ route('recipes.index') }}" class="mt-6 flex flex-wrap items-end gap-3 rounded-lg border border-stone-200 bg-white p-4">
         <div class="min-w-48 flex-1">
             <label for="search" class="block text-sm font-medium text-stone-700">Search</label>
-            <input id="search" name="search" type="search" value="{{ $filters['search'] ?? '' }}" placeholder="e.g. curry"
+            <input id="search" name="search" type="search" maxlength="100" value="{{ $filters['search'] ?? '' }}" placeholder="e.g. curry"
                    class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 focus:border-stone-500 focus:outline-none">
         </div>
 
@@ -28,9 +28,10 @@
         @endif
     </form>
 
-    @error('category')
-        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-    @enderror
+    {{-- a bad filter (unknown category, too-long search) redirects back here with an error --}}
+    @if ($errors->hasAny(['search', 'category', 'quick']))
+        <p class="mt-2 text-sm text-red-600">{{ $errors->first('search') ?: $errors->first('category') ?: $errors->first('quick') }}</p>
+    @endif
 
     <p class="mt-6 text-sm text-stone-500">{{ trans_choice(':count recipe|:count recipes', $recipes->total()) }}</p>
 

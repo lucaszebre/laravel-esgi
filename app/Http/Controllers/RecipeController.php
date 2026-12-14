@@ -33,6 +33,7 @@ class RecipeController extends Controller
             ->when($filters['category'] ?? null, fn ($query, $categoryId) => $query->where('category_id', $categoryId))
             ->when($filters['quick'] ?? false, fn ($query) => $query->quick())
             ->latest()
+            ->latest('id') // tiebreaker: seeded recipes share the same created_at
             ->paginate(6)
             ->withQueryString(); // keep the filters in the pagination links
 
