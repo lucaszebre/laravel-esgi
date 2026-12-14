@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\HomeController;
@@ -33,4 +34,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read', [NotificationController::class, 'markAllAsRead'])->name('notifications.read');
+});
+
+// Admin area: /admin/..., route names admin.*, custom "admin" middleware (bootstrap/app.php)
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/categories')->name('home');
+
+    Route::resource('categories', Admin\CategoryController::class)->except('show');
+
+    Route::get('/trash', [Admin\TrashController::class, 'index'])->name('trash.index');
+    Route::patch('/trash/{recipe}/restore', [Admin\TrashController::class, 'restore'])->withTrashed()->name('trash.restore');
+    Route::delete('/trash/{recipe}', [Admin\TrashController::class, 'destroy'])->withTrashed()->name('trash.destroy');
 });

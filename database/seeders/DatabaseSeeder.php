@@ -14,11 +14,11 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      *
-     * Demo login: demo@example.com / password
+     * Demo login: demo@example.com / password (admin)
      */
     public function run(): void
     {
-        $demo = User::factory()->create([
+        $demo = User::factory()->admin()->create([
             'name' => 'Demo User',
             'email' => 'demo@example.com',
         ]);
