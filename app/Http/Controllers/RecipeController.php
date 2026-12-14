@@ -29,9 +29,7 @@ class RecipeController extends Controller
 
         $recipes = Recipe::with(['user', 'category'])
             ->withAvg('reviews', 'rating')
-            ->when($filters['search'] ?? null, fn ($query, $search) => $query->where('title', 'like', "%{$search}%"))
-            ->when($filters['category'] ?? null, fn ($query, $categoryId) => $query->where('category_id', $categoryId))
-            ->when($filters['quick'] ?? false, fn ($query) => $query->quick())
+            ->filter($filters) // Recipe::scopeFilter (also used by the API)
             ->latest()
             ->paginate(6)
             ->withQueryString(); // keep the filters in the pagination links
