@@ -13,7 +13,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class RecipeController extends Controller
@@ -139,13 +138,13 @@ class RecipeController extends Controller
     /**
      * Turn the form rows into the array sync() expects:
      * [ingredient_id => ['quantity' => ..., 'unit' => ...], ...]
-     * Unknown ingredients are created on the fly.
+     * Unknown ingredients are created on the fly (names normalized by the Ingredient model).
      */
     private function ingredientPivotData(array $rows): array
     {
         return collect($rows)
             ->mapWithKeys(fn (array $row) => [
-                Ingredient::firstOrCreate(['name' => Str::lower($row['name'])])->id => [
+                Ingredient::findOrCreateByName($row['name'])->id => [
                     'quantity' => $row['quantity'],
                     'unit' => $row['unit'],
                 ],
