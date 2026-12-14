@@ -36,9 +36,3 @@ Route::middleware('auth')->group(function () {
 Route::get('/users/{user}', [UserProfileController::class, 'show'])
     ->whereNumber('user')
     ->name('users.show');
-
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
-
-    // TODO (see README "Work split"): recipes, reviews, favorites, meal plan, shopping list
-});
