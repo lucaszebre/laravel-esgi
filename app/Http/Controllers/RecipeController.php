@@ -33,6 +33,7 @@ class RecipeController extends Controller
             ->when($filters['category'] ?? null, fn ($query, $categoryId) => $query->where('category_id', $categoryId))
             ->when($filters['quick'] ?? false, fn ($query) => $query->quick())
             ->latest()
+            ->latest('id') // tiebreaker: seeded recipes share the same created_at
             ->paginate(6)
             ->withQueryString(); // keep the filters in the pagination links
 
@@ -108,16 +109,20 @@ class RecipeController extends Controller
     public function update(UpdateRecipeRequest $request, Recipe $recipe): RedirectResponse
     {
         $data = $request->recipeData();
+        $oldImage = $recipe->image_path;
+        $replaceImage = $request->hasFile('image') || $request->boolean('remove_image');
 
-        if ($request->hasFile('image') || $request->boolean('remove_image')) {
-            if ($recipe->image_path) {
-                Storage::disk('public')->delete($recipe->image_path);
-            }
-            $data['image_path'] = $request->file('image')?->store('recipes', 'public');
+        if ($replaceImage) {
+            $data['image_path'] = $request->file('image')?->store('recipes', 'public') ?: null;
         }
 
         $recipe->update($data);
         $recipe->ingredients()->sync($this->ingredientPivotData($request->ingredientRows()));
+
+        // Delete the old photo only once the recipe points at the new one.
+        if ($replaceImage && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->route('recipes.show', $recipe)->with('status', 'Recipe updated.');
     }

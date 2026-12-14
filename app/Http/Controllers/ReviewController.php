@@ -6,8 +6,10 @@ use App\Http\Requests\StoreReviewRequest;
 use App\Models\Recipe;
 use App\Models\Review;
 use App\Notifications\NewReviewNotification;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 
 /** Shallow nested resource: POST /recipes/{recipe}/reviews, DELETE /reviews/{review}. */
 class ReviewController extends Controller
@@ -16,7 +18,13 @@ class ReviewController extends Controller
     {
         $review = $recipe->reviews()->make($request->validated());
         $review->user()->associate($request->user());
-        $review->save();
+
+        try {
+            $review->save();
+        } catch (UniqueConstraintViolationException) {
+            // Double submit: both requests passed the after() check, the unique index stopped the second.
+            throw ValidationException::withMessages(['rating' => 'You have already reviewed this recipe.']);
+        }
 
         $recipe->user->notify(new NewReviewNotification($review));
 
