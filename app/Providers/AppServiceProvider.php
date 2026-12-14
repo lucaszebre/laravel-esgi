@@ -9,6 +9,7 @@ use Illuminate\Mail\Markdown;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,7 +31,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Rate limiters used by routes/api.php (throttle:api, throttle:tokens). Over the limit: 429.
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
-        RateLimiter::for('tokens', fn (Request $request) => Limit::perMinute(5)->by($request->ip().'|'.$request->input('email')));
+        RateLimiter::for('tokens', function (Request $request) {
+            $email = $request->input('email'); // not validated yet: may be missing or an array
+
+            return Limit::perMinute(5)->by($request->ip().'|'.(is_string($email) ? Str::lower($email) : ''));
+        });
 
         // Review comments go into emails: render user text as text, not as Markdown links/images.
         Markdown::withSecuredEncoding();

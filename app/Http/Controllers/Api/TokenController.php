@@ -4,11 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 /** Sanctum personal access tokens: log in = create a token, log out = delete it. */
@@ -23,11 +22,15 @@ class TokenController extends Controller
             'device_name' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $user = User::firstWhere('email', $credentials['email']);
+        // Same check as the web login, without starting a session. The guard takes the same
+        // time whether or not the email exists, so response times don't reveal accounts.
+        $guard = Auth::guard('web');
 
-        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+        if (! $guard->validate($request->only('email', 'password'))) {
             throw ValidationException::withMessages(['email' => __('auth.failed')]); // 422
         }
+
+        $user = $guard->getLastAttempted();
 
         $token = $user->createToken($credentials['device_name'] ?? 'api');
 

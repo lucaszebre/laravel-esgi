@@ -45,7 +45,7 @@ Send `Accept: application/json` with every request.
 
 | Method | URL | Auth | Description |
 |---|---|---|---|
-| `POST` | `/api/tokens` | – | Log in with `email`, `password` and an optional `device_name`; returns a token. Max 5 tries per minute |
+| `POST` | `/api/tokens` | – | Log in with `email`, `password` and an optional `device_name`; returns a token, valid 7 days. Max 5 tries per minute |
 | `DELETE` | `/api/tokens` | token | Log out (revokes the token) |
 | `GET` | `/api/recipes` | – | Paginated recipes; filters `search`, `category`, `quick=1`, `page` |
 | `GET` | `/api/recipes/{id}` | – | One recipe with its ingredients (quantity + unit), steps and reviews |
