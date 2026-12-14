@@ -1,0 +1,95 @@
+<x-layout :title="$recipe->title">
+    <a href="{{ route('recipes.index') }}" class="text-sm text-stone-600 hover:text-stone-900">← All recipes</a>
+
+    <header class="mt-4">
+        <p class="text-xs uppercase tracking-wide text-stone-500">{{ $recipe->category?->name ?? 'Uncategorized' }}</p>
+        <h1 class="mt-1 text-3xl font-semibold">{{ $recipe->title }}</h1>
+        <p class="mt-2 max-w-2xl text-stone-600">{{ $recipe->description }}</p>
+
+        <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <div><dt class="inline text-stone-500">Time</dt> <dd class="inline font-medium">{{ $recipe->prep_minutes }} min</dd></div>
+            <div><dt class="inline text-stone-500">Serves</dt> <dd class="inline font-medium">{{ $recipe->servings }}</dd></div>
+            <div><dt class="inline text-stone-500">Difficulty</dt> <dd class="inline font-medium">{{ $recipe->difficulty->label() }}</dd></div>
+            <div><dt class="inline text-stone-500">By</dt> <dd class="inline font-medium">{{ $recipe->user->name }}</dd></div>
+            @if ($averageRating)
+                <div><dt class="sr-only">Rating</dt> <dd class="inline"><x-stars :rating="$averageRating" /> <span class="text-stone-500">({{ $recipe->reviews->count() }})</span></dd></div>
+            @endif
+        </dl>
+    </header>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-3">
+        <section class="rounded-lg border border-stone-200 bg-white p-5">
+            <h2 class="font-semibold">Ingredients</h2>
+            <ul class="mt-3 divide-y divide-stone-100 text-sm">
+                @foreach ($recipe->ingredients as $ingredient)
+                    <li class="flex justify-between gap-4 py-2">
+                        <span>{{ $ingredient->name }}</span>
+                        <span class="text-stone-500">{{ $ingredient->pivot->amount() }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+
+        <section class="md:col-span-2">
+            <h2 class="font-semibold">Instructions</h2>
+            {{-- Issue #11 replaces this with a $recipe->steps accessor. --}}
+            <ol class="mt-3 list-decimal space-y-2 pl-5 text-stone-700">
+                @foreach (Str::of($recipe->instructions)->explode("\n")->map(fn ($line) => trim($line))->filter() as $step)
+                    <li>{{ $step }}</li>
+                @endforeach
+            </ol>
+        </section>
+    </div>
+
+    <section class="mt-10">
+        <h2 class="font-semibold">Reviews</h2>
+
+        @if ($recipe->reviews->isEmpty())
+            <p class="mt-3 text-sm text-stone-600">No reviews yet.</p>
+        @else
+            <div class="mt-3 grid gap-8 md:grid-cols-3">
+                <div class="text-sm">
+                    <p class="text-3xl font-semibold">{{ number_format($averageRating, 1) }}</p>
+                    <x-stars :rating="$averageRating" />
+                    <ul class="mt-3 space-y-1">
+                        @foreach ($ratingBreakdown as $stars => $count)
+                            <li class="flex items-center gap-2">
+                                <span class="w-6 text-stone-500">{{ $stars }}★</span>
+                                <span class="h-2 flex-1 rounded bg-stone-200">
+                                    <span class="block h-2 rounded bg-amber-400" style="width: {{ $count / $recipe->reviews->count() * 100 }}%"></span>
+                                </span>
+                                <span class="w-4 text-right text-stone-500">{{ $count }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <ul class="space-y-4 md:col-span-2">
+                    @foreach ($recipe->reviews as $review)
+                        <li class="rounded-lg border border-stone-200 bg-white p-4 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium">{{ $review->user->name }}</span>
+                                <span class="text-xs text-stone-500">{{ $review->created_at->diffForHumans() }}</span>
+                            </div>
+                            <x-stars :rating="$review->rating" class="text-amber-500" />
+                            @if ($review->comment)
+                                <p class="mt-1 text-stone-700">{{ $review->comment }}</p>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+    </section>
+
+    @if ($related->isNotEmpty())
+        <section class="mt-10">
+            <h2 class="font-semibold">More {{ $recipe->category->name }} recipes</h2>
+            <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($related as $other)
+                    <x-recipe-card :recipe="$other" />
+                @endforeach
+            </div>
+        </section>
+    @endif
+</x-layout>
