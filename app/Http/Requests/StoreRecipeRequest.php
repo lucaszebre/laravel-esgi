@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Enums\Difficulty;
 use App\Enums\Unit;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class StoreRecipeRequest extends FormRequest
@@ -25,6 +26,8 @@ class StoreRecipeRequest extends FormRequest
     {
         $rows = collect($this->input('ingredients', []))
             ->filter(fn ($row) => is_array($row) && (filled($row['name'] ?? null) || filled($row['quantity'] ?? null)))
+            // Collapse inner spaces so "distinct" sees "olive  oil" and "olive oil" as the same ingredient.
+            ->map(fn (array $row) => is_string($row['name'] ?? null) ? [...$row, 'name' => Str::squish($row['name'])] : $row)
             ->all();
 
         $this->merge(['ingredients' => $rows]);
