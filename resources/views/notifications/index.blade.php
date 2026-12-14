@@ -16,7 +16,11 @@
                     <p>
                         <span class="font-medium">{{ $notification->data['reviewer_name'] }}</span>
                         rated
-                        <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}#reviews" class="underline">{{ $notification->data['recipe_title'] }}</a>
+                        @if ($liveRecipeIds->contains($notification->data['recipe_id']))
+                            <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}#reviews" class="underline">{{ $notification->data['recipe_title'] }}</a>
+                        @else
+                            {{ $notification->data['recipe_title'] }} <span class="text-stone-500">(deleted)</span>
+                        @endif
                         {{ $notification->data['rating'] }}/5
                     </p>
                     <span class="shrink-0 text-xs text-stone-500">{{ $notification->created_at->diffForHumans() }}</span>
