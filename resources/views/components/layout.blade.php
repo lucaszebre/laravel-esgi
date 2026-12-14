@@ -11,7 +11,10 @@
 <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
     <header class="border-b border-stone-200 bg-white">
         <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-            <a href="{{ route('home') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
+            <div class="flex items-center gap-6">
+                <a href="{{ route('home') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
+                <a href="{{ route('recipes.index') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('recipes.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('recipes.*')])>Recipes</a>
+            </div>
 
             <div class="flex items-center gap-4 text-sm">
                 @auth

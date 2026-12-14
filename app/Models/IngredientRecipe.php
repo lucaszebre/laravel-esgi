@@ -20,4 +20,12 @@ class IngredientRecipe extends Pivot
             'unit' => Unit::class,
         ];
     }
+
+    /** "200 g", "1.5 l", or just "3" for pieces. */
+    public function amount(): string
+    {
+        $quantity = rtrim(rtrim(number_format($this->quantity, 2, '.', ''), '0'), '.');
+
+        return $this->unit === Unit::Piece ? $quantity : "{$quantity} {$this->unit->value}";
+    }
 }

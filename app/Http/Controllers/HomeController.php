@@ -12,6 +12,7 @@ class HomeController extends Controller
         $recipes = Recipe::with(['user', 'category'])
             ->withAvg('reviews', 'rating')
             ->latest()
+            ->latest('id')
             ->take(6)
             ->get();
 
