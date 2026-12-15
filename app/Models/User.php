@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -54,5 +55,19 @@ class User extends Authenticatable
     public function favorites(): BelongsToMany
     {
         return $this->belongsToMany(Recipe::class, 'favorites')->withTimestamps();
+    }
+
+    /**
+     * Get the user's initials for the navigation avatar.
+     */
+    protected function initials(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => collect(explode(' ', trim($this->name)))
+                ->filter()
+                ->take(2)
+                ->map(fn (string $part) => strtoupper(substr($part, 0, 1)))
+                ->implode(''),
+        );
     }
 }
