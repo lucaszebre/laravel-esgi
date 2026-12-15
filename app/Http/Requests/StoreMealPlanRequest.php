@@ -16,11 +16,15 @@ class StoreMealPlanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'recipe_id' => ['required', 'integer', 'exists:recipes,id'],
+            'recipe_id' => [
+                'required',
+                'integer',
+                Rule::exists('recipes', 'id')->withoutTrashed(),
+            ],
             'planned_for' => [
                 'required',
                 'date_format:Y-m-d',
-                'after_or_equal:' . now()->startOfWeek()->toDateString(),
+                'after_or_equal:'.now()->startOfWeek()->toDateString(),
             ],
             'meal_type' => ['required', Rule::enum(MealType::class)],
             'servings' => ['required', 'integer', 'between:1,12'],

@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\RecipeController;
-use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MealPlanController;
+use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 

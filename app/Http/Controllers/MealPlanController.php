@@ -9,8 +9,8 @@ use App\Models\Recipe;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class MealPlanController extends Controller
 {
@@ -30,10 +30,7 @@ class MealPlanController extends Controller
         $mealPlans = $request->user()
             ->mealPlans()
             ->with('recipe')
-            ->whereBetween('planned_for', [
-                $weekStart->toDateString(),
-                $weekEnd->toDateString(),
-            ])
+            ->whereBetween('planned_for', [$weekStart, $weekEnd])
             ->get();
 
         // Organize plans by day, then by meal type.

@@ -1,4 +1,15 @@
 <x-layout title="Weekly meal planner">
+    @if ($errors->any())
+        <div class="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            <p class="font-medium">Please correct the following errors:</p>
+
+            <ul class="mt-2 list-disc pl-5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
             <h1 class="text-2xl font-semibold">Weekly meal planner</h1>
@@ -69,7 +80,7 @@
                             @if ($plan)
                                 <div class="mt-2 rounded-md bg-emerald-50 p-3">
                                     <p class="font-medium text-emerald-900">
-                                        {{ $plan->recipe->title }}
+                                        {{ $plan->recipe?->title ?? 'Deleted recipe' }}
                                     </p>
                                     <p class="mt-1 text-sm text-emerald-800">
                                         {{ $plan->servings }} serving(s)

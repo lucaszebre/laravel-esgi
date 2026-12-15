@@ -41,7 +41,7 @@ class MealPlannerTest extends TestCase
         $this->assertDatabaseHas('meal_plans', [
             'user_id' => $user->id,
             'recipe_id' => $recipe->id,
-            'planned_for' => $plannedDate . ' 00:00:00',
+            'planned_for' => $plannedDate.' 00:00:00',
             'meal_type' => 'lunch',
             'servings' => 3,
         ]);
@@ -188,5 +188,53 @@ class MealPlannerTest extends TestCase
     {
         $this->get(route('planner.index'))
             ->assertRedirect(route('login'));
+    }
+
+    public function test_sunday_meal_is_displayed_in_the_weekly_planner(): void
+    {
+        $user = User::factory()->create();
+        $recipe = Recipe::factory()->create();
+
+        $weekStart = now()->startOfWeek()->addWeek();
+        $sunday = $weekStart->copy()->endOfWeek();
+
+        MealPlan::factory()->for($user)->for($recipe, 'recipe')->create([
+            'planned_for' => $sunday->toDateString(),
+            'meal_type' => 'dinner',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('planner.index', ['week' => $weekStart->toDateString()]))
+            ->assertOk()
+            ->assertSee($recipe->title);
+    }
+
+    public function test_planner_handles_a_deleted_recipe_and_rejects_it_for_new_meals(): void
+    {
+        $user = User::factory()->create();
+        $recipe = Recipe::factory()->create();
+
+        $plannedDate = now()->startOfWeek()->toDateString();
+
+        MealPlan::factory()->for($user)->for($recipe, 'recipe')->create([
+            'planned_for' => $plannedDate,
+            'meal_type' => 'lunch',
+        ]);
+
+        $recipe->delete();
+
+        $this->actingAs($user)
+            ->get(route('planner.index'))
+            ->assertOk()
+            ->assertSee('Deleted recipe');
+
+        $this->actingAs($user)
+            ->post(route('planner.store'), [
+                'recipe_id' => $recipe->id,
+                'planned_for' => now()->startOfWeek()->addWeek()->toDateString(),
+                'meal_type' => 'dinner',
+                'servings' => 2,
+            ])
+            ->assertSessionHasErrors('recipe_id');
     }
 }

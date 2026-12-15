@@ -85,6 +85,9 @@
                     Add to planner
                 </button>
             </form>
+            @error('planned_for')
+                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </section>
         @php
             $isFavorite = auth()->user()->favorites->contains('id', $recipe->id);
