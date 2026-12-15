@@ -59,7 +59,7 @@
                 <label class="text-sm text-stone-600">
                     {{ __('Meal') }}
                     <select name="meal_type" required class="mt-1 block rounded-md border-stone-300 text-sm">
-                        @foreach (\App\Enums\MealType::cases() as $mealType)
+                        @foreach (App\Enums\MealType::cases() as $mealType)
                             <option value="{{ $mealType->value }}">{{ $mealType->label() }}</option>
                         @endforeach
                     </select>
@@ -97,7 +97,7 @@
             @csrf
             <button type="submit"
                     class="rounded-md border border-stone-300 px-4 py-2 text-sm hover:bg-stone-100">
-                {{ __($isFavorite ? '♥ Remove from favorites' : '♡ Add to favorites') }}
+                {{ $isFavorite ? '♥ '.__('Remove from favorites') : '♡ '.__('Add to favorites') }}
             </button>
         </form>
     @endauth

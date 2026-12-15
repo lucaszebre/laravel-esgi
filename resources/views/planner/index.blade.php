@@ -24,7 +24,7 @@
                 href="{{ route('planner.index', ['week' => $weekStart->subWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                ← {{ __('Previous week') }}
+                {{ __('← Previous week') }}
             </a>
 
             <a
@@ -38,7 +38,7 @@
                 href="{{ route('planner.index', ['week' => $weekStart->addWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                {{ __('Next week') }} →
+                {{ __('Next week →') }}
             </a>
         </div>
     </div>
@@ -64,7 +64,7 @@
 
             <section class="rounded-lg border border-stone-200 bg-white p-4">
                 <h2 class="mb-4 text-lg font-semibold">
-                    {{ $day->translatedFormat('l d/m') }}
+                    {{ ucfirst($day->translatedFormat('l d/m')) }}
                 </h2>
 
                 <div class="space-y-5">
@@ -134,7 +134,7 @@
                                     >
 
                                     <label class="block text-sm text-stone-600">
-                                        {{ __($plan ? 'Replace with' : 'Add a recipe') }}
+                                        {{ $plan ? __('Replace with') : __('Add a recipe') }}
 
                                         <select
                                             name="recipe_id"
@@ -172,7 +172,7 @@
                                         type="submit"
                                         class="rounded-md bg-stone-900 px-3 py-2 text-sm font-medium text-white hover:bg-stone-700"
                                     >
-                                        {{ __($plan ? 'Replace meal' : 'Add meal') }}
+                                        {{ $plan ? __('Replace meal') : __('Add meal') }}
                                     </button>
                                 </form>
                             @endif

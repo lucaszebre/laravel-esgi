@@ -12,7 +12,11 @@
                 href="{{ route('shopping-list.index', ['week' => $weekStart->subWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
+<<<<<<< HEAD
                 ← {{ __('Previous week') }}
+=======
+                {{ __('← Previous week') }}
+>>>>>>> 65c9c66872f2de09413a4b79f74fb0fa76055e90
             </a>
 
             <a
@@ -26,7 +30,11 @@
                 href="{{ route('shopping-list.index', ['week' => $weekStart->addWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
+<<<<<<< HEAD
                 {{ __('Next week') }} →
+=======
+                {{ __('Next week →') }}
+>>>>>>> 65c9c66872f2de09413a4b79f74fb0fa76055e90
             </a>
 
             <button
@@ -42,7 +50,10 @@
     @if ($items->isEmpty())
         <div class="mt-8 rounded-lg border border-stone-200 bg-white p-6 text-center">
             <h2 class="font-semibold">{{ __('Your shopping list is empty') }}</h2>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 65c9c66872f2de09413a4b79f74fb0fa76055e90
             <p class="mt-2 text-sm text-stone-600">
                 {{ __('Add some meals to your planner to generate a shopping list.') }}
             </p>
@@ -75,7 +86,7 @@
 
                             <span class="text-sm font-semibold text-stone-700">
                                 {{ rtrim(rtrim(number_format($item['quantity'], 2, '.', ''), '0'), '.') }}
-                                {{ $item['unit']->label() }}
+                                {{ $item['unit'] === App\Enums\Unit::Piece ? '' : $item['unit']->label() }}
                             </span>
                         </div>
 
