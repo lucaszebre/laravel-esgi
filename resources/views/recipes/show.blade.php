@@ -1,16 +1,16 @@
 <x-layout :title="$recipe->title">
     <div class="flex items-center justify-between">
-        <a href="{{ route('recipes.index') }}" class="text-sm text-stone-600 hover:text-stone-900">← All recipes</a>
+        <a href="{{ route('recipes.index') }}" class="text-sm text-stone-600 hover:text-stone-900">← {{ __('All recipes') }}</a>
 
         <div class="flex items-center gap-3 text-sm">
             @can('update', $recipe)
-                <a href="{{ route('recipes.edit', $recipe) }}" class="rounded-md border border-stone-300 bg-white px-3 py-1.5 hover:border-stone-500">Edit</a>
+                <a href="{{ route('recipes.edit', $recipe) }}" class="rounded-md border border-stone-300 bg-white px-3 py-1.5 hover:border-stone-500">{{ __('Edit') }}</a>
             @endcan
             @can('delete', $recipe)
-                <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" data-confirm="Delete this recipe?">
+                <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" data-confirm="{{ __('Delete this recipe?') }}">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="rounded-md border border-red-200 bg-white px-3 py-1.5 text-red-700 hover:border-red-400">Delete</button>
+                    <button type="submit" class="rounded-md border border-red-200 bg-white px-3 py-1.5 text-red-700 hover:border-red-400">{{ __('Delete') }}</button>
                 </form>
             @endcan
         </div>
@@ -21,24 +21,24 @@
     @endif
 
     <header class="mt-4">
-        <p class="text-xs uppercase tracking-wide text-stone-500">{{ $recipe->category?->name ?? 'Uncategorized' }}</p>
+        <p class="text-xs uppercase tracking-wide text-stone-500">{{ $recipe->category?->name ?? __('Uncategorized') }}</p>
         <h1 class="mt-1 text-3xl font-semibold">{{ $recipe->title }}</h1>
         <p class="mt-2 max-w-2xl text-stone-600">{{ $recipe->description }}</p>
 
         <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <div><dt class="inline text-stone-500">Time</dt> <dd class="inline font-medium">{{ $recipe->prepTime }}</dd></div>
-            <div><dt class="inline text-stone-500">Serves</dt> <dd class="inline font-medium">{{ $recipe->servings }}</dd></div>
-            <div><dt class="inline text-stone-500">Difficulty</dt> <dd class="inline font-medium">{{ $recipe->difficulty->label() }}</dd></div>
-            <div><dt class="inline text-stone-500">By</dt> <dd class="inline font-medium">{{ $recipe->user->name }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('Time') }}</dt> <dd class="inline font-medium">{{ $recipe->prepTime }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('Serves') }}</dt> <dd class="inline font-medium">{{ $recipe->servings }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('Difficulty') }}</dt> <dd class="inline font-medium">{{ $recipe->difficulty->label() }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('By') }}</dt> <dd class="inline font-medium">{{ $recipe->user->name }}</dd></div>
             @if ($averageRating)
-                <div><dt class="sr-only">Rating</dt> <dd class="inline"><x-stars :rating="$averageRating" /> <span class="text-stone-500">({{ $recipe->reviews->count() }})</span></dd></div>
+                <div><dt class="sr-only">{{ __('Rating') }}</dt> <dd class="inline"><x-stars :rating="$averageRating" /> <span class="text-stone-500">({{ $recipe->reviews->count() }})</span></dd></div>
             @endif
         </dl>
     </header>
 
     @auth
         <section class="mt-6 rounded-lg border border-stone-200 bg-white p-5">
-            <h2 class="font-semibold">Add to your meal planner</h2>
+            <h2 class="font-semibold">{{ __('Add to your meal planner') }}</h2>
 
             <form method="POST" action="{{ route('planner.store') }}" class="mt-3 flex flex-wrap items-end gap-3">
                 @csrf
@@ -46,7 +46,7 @@
                 <input type="hidden" name="recipe_id" value="{{ $recipe->id }}">
 
                 <label class="text-sm text-stone-600">
-                    Date
+                    {{ __('Date') }}
                     <input
                         type="date"
                         name="planned_for"
@@ -57,16 +57,16 @@
                 </label>
 
                 <label class="text-sm text-stone-600">
-                    Meal
+                    {{ __('Meal') }}
                     <select name="meal_type" required class="mt-1 block rounded-md border-stone-300 text-sm">
-                        <option value="breakfast">Breakfast</option>
-                        <option value="lunch">Lunch</option>
-                        <option value="dinner">Dinner</option>
+                        @foreach (App\Enums\MealType::cases() as $mealType)
+                            <option value="{{ $mealType->value }}">{{ $mealType->label() }}</option>
+                        @endforeach
                     </select>
                 </label>
 
                 <label class="text-sm text-stone-600">
-                    Servings
+                    {{ __('Servings') }}
                     <input
                         type="number"
                         name="servings"
@@ -82,7 +82,7 @@
                     type="submit"
                     class="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
                 >
-                    Add to planner
+                    {{ __('Add to planner') }}
                 </button>
             </form>
             @error('planned_for')
@@ -97,14 +97,14 @@
             @csrf
             <button type="submit"
                     class="rounded-md border border-stone-300 px-4 py-2 text-sm hover:bg-stone-100">
-                {{ $isFavorite ? '♥ Remove from favorites' : '♡ Add to favorites' }}
+                {{ $isFavorite ? '♥ '.__('Remove from favorites') : '♡ '.__('Add to favorites') }}
             </button>
         </form>
     @endauth
 
     <div class="mt-8 grid gap-8 md:grid-cols-3">
         <section class="rounded-lg border border-stone-200 bg-white p-5">
-            <h2 class="font-semibold">Ingredients</h2>
+            <h2 class="font-semibold">{{ __('Ingredients') }}</h2>
             <ul class="mt-3 divide-y divide-stone-100 text-sm">
                 @foreach ($recipe->ingredients as $ingredient)
                     <li class="flex justify-between gap-4 py-2">
@@ -116,7 +116,7 @@
         </section>
 
         <section class="md:col-span-2">
-            <h2 class="font-semibold">Instructions</h2>
+            <h2 class="font-semibold">{{ __('Instructions') }}</h2>
             <ol class="mt-3 list-decimal space-y-2 pl-5 text-stone-700">
                 @foreach ($recipe->steps as $step)
                     <li>{{ $step }}</li>
@@ -126,7 +126,7 @@
     </div>
 
     <section id="reviews" class="mt-10 scroll-mt-6">
-        <h2 class="font-semibold">Reviews</h2>
+        <h2 class="font-semibold">{{ __('Reviews') }}</h2>
 
         <div class="mt-3 grid gap-8 md:grid-cols-3">
             <div class="space-y-6 text-sm">
@@ -149,16 +149,16 @@
                 @endif
 
                 @guest
-                    <p class="text-stone-600"><a href="{{ route('login') }}" class="underline">Log in</a> to leave a review.</p>
+                    <p class="text-stone-600"><a href="{{ route('login') }}" class="underline">{{ __('Log in to leave a review.') }}</a></p>
                 @else
                     @if ($userReview)
-                        <p class="text-stone-600">You rated this recipe {{ $userReview->rating }}/5.</p>
+                        <p class="text-stone-600">{{ __('You rated this recipe :rating/5.', ['rating' => $userReview->rating]) }}</p>
                         @error('rating') <p class="text-red-600">{{ $message }}</p> @enderror
                     @elsecan('create', [App\Models\Review::class, $recipe])
                         <form method="POST" action="{{ route('recipes.reviews.store', $recipe) }}" class="rounded-lg border border-stone-200 bg-white p-4">
                             @csrf
                             <fieldset>
-                                <legend class="font-medium text-stone-700">Your rating</legend>
+                                <legend class="font-medium text-stone-700">{{ __('Your rating') }}</legend>
                                 <div class="mt-2 flex gap-3">
                                     @foreach (range(1, 5) as $stars)
                                         <label class="flex items-center gap-1">
@@ -170,21 +170,21 @@
                                 @error('rating') <p class="mt-1 text-red-600">{{ $message }}</p> @enderror
                             </fieldset>
 
-                            <label for="comment" class="mt-4 block font-medium text-stone-700">Comment <span class="font-normal text-stone-500">(optional)</span></label>
+                            <label for="comment" class="mt-4 block font-medium text-stone-700">{{ __('Comment') }} <span class="font-normal text-stone-500">{{ __('(optional)') }}</span></label>
                             <textarea id="comment" name="comment" rows="3" maxlength="1000" class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 focus:border-stone-500 focus:outline-none">{{ old('comment') }}</textarea>
                             @error('comment') <p class="mt-1 text-red-600">{{ $message }}</p> @enderror
 
-                            <button type="submit" class="mt-3 rounded-md bg-stone-900 px-4 py-2 text-white hover:bg-stone-700">Post review</button>
+                            <button type="submit" class="mt-3 rounded-md bg-stone-900 px-4 py-2 text-white hover:bg-stone-700">{{ __('Post review') }}</button>
                         </form>
                     @else
-                        <p class="text-stone-600">This is your recipe, so you can't review it.</p>
+                        <p class="text-stone-600">{{ __('This is your recipe, so you can\'t review it.') }}</p>
                     @endif
                 @endguest
             </div>
 
             <div class="md:col-span-2">
                 @if ($recipe->reviews->isEmpty())
-                    <p class="text-sm text-stone-600">No reviews yet.</p>
+                    <p class="text-sm text-stone-600">{{ __('No reviews yet.') }}</p>
                 @else
                     <ul class="space-y-4">
                         @foreach ($recipe->reviews as $review)
@@ -194,10 +194,10 @@
                                     <span class="flex items-center gap-3 text-xs text-stone-500">
                                         {{ $review->created_at->diffForHumans() }}
                                         @can('delete', $review)
-                                            <form method="POST" action="{{ route('reviews.destroy', $review) }}" data-confirm="Delete your review?">
+                                            <form method="POST" action="{{ route('reviews.destroy', $review) }}" data-confirm="{{ __('Delete your review?') }}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="text-red-700 underline">Delete</button>
+                                                <button type="submit" class="text-red-700 underline">{{ __('Delete') }}</button>
                                             </form>
                                         @endcan
                                     </span>
@@ -216,7 +216,7 @@
 
     @if ($related->isNotEmpty())
         <section class="mt-10">
-            <h2 class="font-semibold">More {{ $recipe->category->name }} recipes</h2>
+            <h2 class="font-semibold">{{ __('More :category recipes', ['category' => $recipe->category->name]) }}</h2>
             <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($related as $other)
                     <x-recipe-card :recipe="$other" />

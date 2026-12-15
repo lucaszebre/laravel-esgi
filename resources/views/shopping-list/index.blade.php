@@ -1,7 +1,7 @@
-<x-layout title="Shopping list">
+<x-layout :title="__('Shopping list')">
     <div class="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <div>
-            <h1 class="text-2xl font-semibold">Shopping list</h1>
+            <h1 class="text-2xl font-semibold">{{ __('Shopping list') }}</h1>
             <p class="mt-1 text-sm text-stone-600">
                 {{ $weekStart->format('d/m/Y') }} – {{ $weekEnd->format('d/m/Y') }}
             </p>
@@ -12,21 +12,21 @@
                 href="{{ route('shopping-list.index', ['week' => $weekStart->subWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                ← Previous week
+                ← {{ __('Previous week') }}
             </a>
 
             <a
                 href="{{ route('shopping-list.index') }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                This week
+                {{ __('This week') }}
             </a>
 
             <a
                 href="{{ route('shopping-list.index', ['week' => $weekStart->addWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                Next week →
+                {{ __('Next week') }} →
             </a>
 
             <button
@@ -34,28 +34,29 @@
                 onclick="window.print()"
                 class="rounded-md bg-stone-900 px-3 py-2 text-sm text-white hover:bg-stone-700"
             >
-                Print
+                {{ __('Print') }}
             </button>
         </div>
     </div>
 
     @if ($items->isEmpty())
         <div class="mt-8 rounded-lg border border-stone-200 bg-white p-6 text-center">
-            <h2 class="font-semibold">Your shopping list is empty</h2>
+            <h2 class="font-semibold">{{ __('Your shopping list is empty') }}</h2>
             <p class="mt-2 text-sm text-stone-600">
-                Add some meals to your planner to generate a shopping list.
+                {{ __('Add some meals to your planner to generate a shopping list.') }}
             </p>
+
             <a
                 href="{{ route('planner.index', ['week' => $weekStart->toDateString()]) }}"
                 class="mt-4 inline-block rounded-md bg-stone-900 px-4 py-2 text-sm text-white hover:bg-stone-700"
             >
-                Open meal planner
+                {{ __('Open meal planner') }}
             </a>
         </div>
     @else
         <div class="mt-8 space-y-3">
             <p class="text-sm text-stone-600 print:hidden">
-                {{ $items->count() }} ingredient(s) to buy. Tick each item as you shop.
+                {{ __(':count ingredient(s) to buy. Tick each item as you shop.', ['count' => $items->count()]) }}
             </p>
 
             @foreach ($items as $item)
@@ -73,12 +74,12 @@
 
                             <span class="text-sm font-semibold text-stone-700">
                                 {{ rtrim(rtrim(number_format($item['quantity'], 2, '.', ''), '0'), '.') }}
-                                {{ $item['unit']->value }}
+                                {{ $item['unit'] === App\Enums\Unit::Piece ? '' : $item['unit']->label() }}
                             </span>
                         </div>
 
                         <p class="mt-1 text-xs text-stone-500">
-                            Used in:
+                            {{ __('Used in:') }}
                             {{ $item['recipes']->implode(', ') }}
                         </p>
                     </div>

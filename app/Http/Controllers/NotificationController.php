@@ -29,6 +29,6 @@ class NotificationController extends Controller
         // markAsRead() is a method of the DatabaseNotificationCollection returned by the relationship.
         $request->user()->unreadNotifications->markAsRead();
 
-        return back()->with('status', 'All notifications marked as read.');
+        return back()->with('status', __('All notifications marked as read.'));
     }
 }

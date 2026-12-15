@@ -57,11 +57,11 @@ class StoreRecipeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'ingredients.required' => 'Add at least one ingredient.',
-            'ingredients.*.name.required' => 'Each ingredient needs a name.',
-            'ingredients.*.name.distinct' => 'This ingredient is listed twice.',
-            'ingredients.*.quantity.required' => 'Each ingredient needs a quantity.',
-            'ingredients.*.quantity.min' => 'The quantity must be at least 0.01.',
+            'ingredients.required' => __('Add at least one ingredient.'),
+            'ingredients.*.name.required' => __('Each ingredient needs a name.'),
+            'ingredients.*.name.distinct' => __('This ingredient is listed twice.'),
+            'ingredients.*.quantity.required' => __('Each ingredient needs a quantity.'),
+            'ingredients.*.quantity.min' => __('The quantity must be at least 0.01.'),
         ];
     }
 
@@ -69,12 +69,12 @@ class StoreRecipeRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'prep_minutes' => 'time',
-            'category_id' => 'category',
-            'image' => 'photo',
-            'ingredients.*.name' => 'ingredient',
-            'ingredients.*.quantity' => 'quantity',
-            'ingredients.*.unit' => 'unit',
+            'prep_minutes' => __('time'),
+            'category_id' => __('category'),
+            'image' => __('photo'),
+            'ingredients.*.name' => __('ingredient'),
+            'ingredients.*.quantity' => __('quantity'),
+            'ingredients.*.unit' => __('unit'),
         ];
     }
 

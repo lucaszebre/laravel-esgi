@@ -26,6 +26,6 @@ class IngredientRecipe extends Pivot
     {
         $quantity = rtrim(rtrim(number_format($this->quantity, 2, '.', ''), '0'), '.');
 
-        return $this->unit === Unit::Piece ? $quantity : "{$quantity} {$this->unit->value}";
+        return $this->unit === Unit::Piece ? $quantity : "{$quantity} {$this->unit->label()}";
     }
 }

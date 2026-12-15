@@ -31,7 +31,7 @@ class StoreReviewRequest extends FormRequest
                 $alreadyReviewed = $this->route('recipe')->reviews()->whereBelongsTo($this->user())->exists();
 
                 if ($alreadyReviewed) {
-                    $validator->errors()->add('rating', 'You have already reviewed this recipe.');
+                    $validator->errors()->add('rating', __('You have already reviewed this recipe.'));
                 }
             },
         ];

@@ -101,21 +101,49 @@ Enums: `Difficulty`, `MealType`, `Unit` (in `app/Enums`, used as Eloquent casts)
 
 | Requirement | Where |
 |---|---|
-| Routing | `routes/web.php` (named routes, route groups, `guest` / `auth` middleware) |
-| Controllers | `app/Http/Controllers` (invokable `HomeController`, `Auth\RegisterController`, `Auth\SessionController`) |
+| Routing | `routes/web.php` (named routes, groups, resource and shallow nested routes, `guest` / `auth` / `admin` middleware), `routes/api.php` |
+| Controllers | `app/Http/Controllers` (resource controllers, invokable `HomeController` and `LocaleController`, `Admin\` and `Api\` namespaces) |
 | Models | `app/Models` (+ custom pivot model `IngredientRecipe`) |
 | Migrations | `database/migrations/2026_12_14_*` (foreign keys, unique constraints, soft deletes) |
-| Views | `resources/views` (Blade components `<x-layout>` and `<x-input>`) |
+| Views | `resources/views` (Blade components such as `<x-layout>`, `<x-input>`, `<x-recipe-card>`) |
 | Relationships | see the data model above |
-| Collections | Shopping list (`flatMap`, `groupBy`, `sum`, `sortBy`), seeders (`each`, `random`, `pluck`) |
-| Accessors / Mutators | `Recipe::prepTime`, `Recipe::steps`, `User::initials`, `Ingredient::name` |
-| Events / Listeners | `RecipeFavorited` → `NotifyAuthorOfFavorite` |
-| Notifications | `RecipeFavoritedNotification` (database), `NewReviewNotification` |
-| Model Observers | `RecipeObserver` (`forceDeleted`) |
+| Collections | **shopping list** (`app/Services/ShoppingList.php`: `flatMap`, `groupBy`, `map`, `sortBy`), planner grid (`MealPlanController`), rating breakdown (`RecipeController::show`), profile statistics (`UserProfileController`) |
 
-Already done beyond the required list: hand-written authentication, enum casts, a custom
-pivot model, a local scope (`Recipe::quick()`), soft deletes, `withAvg` aggregates,
-factories and seeders.
+Beyond the required list:
+
+| Concept | Where |
+|---|---|
+| Authentication (hand-written) | `app/Http/Controllers/Auth` |
+| Form requests and validation | `app/Http/Requests` |
+| Policies and gates | `app/Policies`, `admin` gate in `AppServiceProvider` |
+| Middleware | `EnsureUserIsAdmin` (`admin` alias), `SetLocale` (added to the `web` group), both registered in `bootstrap/app.php` |
+| Localization | `lang/`, `SetLocale`, `LocaleController` (see below) |
+| File uploads | recipe photos on the `public` disk (`RecipeController`) |
+| Accessors and mutators | `Recipe::prepTime`, `Recipe::steps`, `User::initials`, `Ingredient::name` |
+| Events and listeners | `RecipeFavorited` → `NotifyAuthorOfFavorite` |
+| Model observer | `RecipeObserver` (`forceDeleted`: deletes the photo) |
+| Notifications | `app/Notifications` (database and mail channels, queued reminder) |
+| Artisan command, scheduler, queue | `SendMealPlanReminders`, `routes/console.php` |
+| API resources, Sanctum tokens, rate limiting | `app/Http/Resources`, `app/Http/Controllers/Api`, `AppServiceProvider` |
+| Enum casts, query scopes, soft deletes | `app/Enums`, `Recipe::quick()` / `Recipe::filter()`, admin trash |
+| Pagination, `withAvg` / `withCount` aggregates | `RecipeController`, `Admin\CategoryController` |
+| Factories and seeders | `database/factories`, `database/seeders` |
+| Feature tests | `tests/Feature` |
+
+## Languages (French / English)
+
+The button in the nav switches the language. `LocaleController` saves the choice in the session, and
+the `SetLocale` middleware calls `App::setLocale()` on each request. Recipes and categories are
+written by users, so they are not translated. The API and the emails stay in English.
+
+To add or translate a text:
+
+1. Write the English text inside `__()`, with placeholders for the variable parts:
+   `__('You rated this recipe :rating/5.', ['rating' => $review->rating])`
+2. Add the same sentence to `lang/en.json` and `lang/fr.json`.
+
+`php artisan test --filter=LocalizationTest` lists any sentence missing from these files.
+Validation messages and field names are in `lang/fr/validation.php`.
 
 ## Work split
 

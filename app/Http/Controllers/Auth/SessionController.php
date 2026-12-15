@@ -39,8 +39,15 @@ class SessionController extends Controller
     {
         Auth::logout();
 
+        $locale = $request->session()->get('locale');
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        // invalidate() empties the session: keep the chosen language.
+        if ($locale) {
+            $request->session()->put('locale', $locale);
+        }
 
         return redirect()->route('home');
     }

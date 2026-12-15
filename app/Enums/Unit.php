@@ -16,4 +16,10 @@ enum Unit: string
     case Tablespoon = 'tbsp';
     case Teaspoon = 'tsp';
     case Pinch = 'pinch';
+
+    /** Shown to the user; ->value stays the same in every language (database, API). */
+    public function label(): string
+    {
+        return __($this->value); // "tbsp" => "c. à s." in lang/fr.json
+    }
 }
