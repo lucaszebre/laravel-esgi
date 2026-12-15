@@ -117,7 +117,6 @@
 
         <section class="md:col-span-2">
             <h2 class="font-semibold">Instructions</h2>
-            {{-- Issue #11 replaces this with a $recipe->steps accessor. --}}
             <ol class="mt-3 list-decimal space-y-2 pl-5 text-stone-700">
                 @foreach ($recipe->steps as $step)
                     <li>{{ $step }}</li>

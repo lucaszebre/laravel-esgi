@@ -2,11 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Recipe;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Str;
 
-/** @mixin \App\Models\Recipe */
+/** @mixin Recipe */
 class RecipeResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -27,7 +27,7 @@ class RecipeResource extends JsonResource
             // detail endpoint only (relationships loaded)
             'steps' => $this->when(
                 $this->relationLoaded('ingredients'),
-                fn () => Str::of($this->instructions)->explode("\n")->map(fn ($line) => trim($line))->filter()->values(),
+                fn () => $this->steps,
             ),
             'ingredients' => IngredientResource::collection($this->whenLoaded('ingredients')),
             'reviews' => ReviewResource::collection($this->whenLoaded('reviews')),

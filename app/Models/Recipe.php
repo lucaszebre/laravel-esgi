@@ -116,7 +116,7 @@ class Recipe extends Model
 
                 return $remainingMinutes === 0
                     ? "{$hours}h"
-                    : "{$hours}h{$remainingMinutes}";
+                    : sprintf('%dh%02d', $hours, $remainingMinutes);
             },
         );
     }

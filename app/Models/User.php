@@ -66,7 +66,7 @@ class User extends Authenticatable
             get: fn (): string => collect(explode(' ', trim($this->name)))
                 ->filter()
                 ->take(2)
-                ->map(fn (string $part) => strtoupper(substr($part, 0, 1)))
+                ->map(fn (string $part) => mb_strtoupper(mb_substr($part, 0, 1)))
                 ->implode(''),
         );
     }

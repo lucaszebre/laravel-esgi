@@ -24,7 +24,7 @@ class RecipeFavoritedNotification extends Notification
             'recipe_id' => $this->recipe->id,
             'recipe_title' => $this->recipe->title,
             'user_name' => $this->user->name,
-            'message' => "{$this->user->name} a ajouté votre recette en favori.",
+            'message' => "{$this->user->name} added your recipe to their favorites.",
         ];
     }
 }

@@ -72,6 +72,9 @@ class RecipeEventsAndAccessorsTest extends TestCase
 
         $recipe->prep_minutes = 20;
         $this->assertSame('20 min', $recipe->prepTime);
+
+        $recipe->prep_minutes = 65;
+        $this->assertSame('1h05', $recipe->prepTime);
     }
 
     public function test_steps_accessor_splits_and_cleans_instructions(): void
@@ -93,6 +96,12 @@ class RecipeEventsAndAccessorsTest extends TestCase
         ]);
 
         $this->assertSame('PD', $user->initials);
+
+        $userWithAccent = User::factory()->create([
+            'name' => 'Élodie Dupont',
+        ]);
+
+        $this->assertSame('ÉD', $userWithAccent->initials);
     }
 
     public function test_recipe_observer_deletes_photo_only_on_force_delete(): void
@@ -100,7 +109,7 @@ class RecipeEventsAndAccessorsTest extends TestCase
         Storage::fake('public');
 
         $path = UploadedFile::fake()
-            ->image('recipe.jpg')
+            ->create('recipe.jpg', 10, 'image/jpeg')
             ->store('recipes', 'public');
 
         $recipe = Recipe::factory()->create([

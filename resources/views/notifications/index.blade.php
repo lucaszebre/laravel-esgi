@@ -19,11 +19,11 @@
                             rated
                         @elseif (isset($notification->data['user_name']))
                             <span class="font-medium">{{ $notification->data['user_name'] }}</span>
-                            a ajouté votre recette
+                            added your recipe
                         @endif
 
                         @if ($liveRecipeIds->contains($notification->data['recipe_id']))
-                            <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}#reviews" class="underline">
+                            <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}" class="underline">
                                 {{ $notification->data['recipe_title'] }}
                             </a>
                         @else
@@ -34,7 +34,7 @@
                         @if (isset($notification->data['rating']))
                             {{ $notification->data['rating'] }}/5
                         @elseif (isset($notification->data['user_name']))
-                            en favori.
+                            to their favorites.
                         @endif
                     </p>
                     <span class="shrink-0 text-xs text-stone-500">{{ $notification->created_at->diffForHumans() }}</span>
