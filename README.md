@@ -107,7 +107,11 @@ Enums: `Difficulty`, `MealType`, `Unit` (in `app/Enums`, used as Eloquent casts)
 | Migrations | `database/migrations/2026_12_14_*` (foreign keys, unique constraints, soft deletes) |
 | Views | `resources/views` (Blade components `<x-layout>` and `<x-input>`) |
 | Relationships | see the data model above |
-| Collections | **shopping list** (to do), seeders (`each`, `random`, `pluck`) |
+| Collections | Shopping list (`flatMap`, `groupBy`, `sum`, `sortBy`), seeders (`each`, `random`, `pluck`) |
+| Accessors / Mutators | `Recipe::prepTime`, `Recipe::steps`, `User::initials`, `Ingredient::name` |
+| Events / Listeners | `RecipeFavorited` → `NotifyAuthorOfFavorite` |
+| Notifications | `RecipeFavoritedNotification` (database), `NewReviewNotification` |
+| Model Observers | `RecipeObserver` (`forceDeleted`) |
 
 Already done beyond the required list: hand-written authentication, enum casts, a custom
 pivot model, a local scope (`Recipe::quick()`), soft deletes, `withAvg` aggregates,
@@ -201,3 +205,17 @@ php artisan test
 ```
 
 The reminder feature tests cover user selection, exclusion of users who already have a meal planned, and dry-run mode.
+
+## Events and listeners
+
+The application dispatches the `RecipeFavorited` event when a user adds a recipe to their favorites.
+
+The `NotifyAuthorOfFavorite` listener sends a database notification to the recipe author.
+
+The `RecipeObserver` automatically deletes the recipe image when a recipe is permanently deleted.
+
+To list all registered events and listeners:
+
+```bash
+php artisan event:list
+```

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\RecipeFavorited;
 use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -10,7 +11,11 @@ class FavoriteController extends Controller
 {
     public function toggle(Recipe $recipe): RedirectResponse
     {
-        auth()->user()->favorites()->toggle($recipe);
+        $result = auth()->user()->favorites()->toggle($recipe);
+
+        if (! empty($result['attached'])) {
+            RecipeFavorited::dispatch(auth()->user(), $recipe);
+        }
 
         return back();
     }

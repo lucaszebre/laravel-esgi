@@ -14,14 +14,28 @@
             <li @class(['rounded-lg border p-4 text-sm', 'border-amber-300 bg-amber-50' => $notification->unread(), 'border-stone-200 bg-white' => $notification->read()])>
                 <div class="flex items-center justify-between gap-4">
                     <p>
-                        <span class="font-medium">{{ $notification->data['reviewer_name'] }}</span>
-                        rated
-                        @if ($liveRecipeIds->contains($notification->data['recipe_id']))
-                            <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}#reviews" class="underline">{{ $notification->data['recipe_title'] }}</a>
-                        @else
-                            {{ $notification->data['recipe_title'] }} <span class="text-stone-500">(deleted)</span>
+                        @if (isset($notification->data['reviewer_name']))
+                            <span class="font-medium">{{ $notification->data['reviewer_name'] }}</span>
+                            rated
+                        @elseif (isset($notification->data['user_name']))
+                            <span class="font-medium">{{ $notification->data['user_name'] }}</span>
+                            added your recipe
                         @endif
-                        {{ $notification->data['rating'] }}/5
+
+                        @if ($liveRecipeIds->contains($notification->data['recipe_id']))
+                            <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}" class="underline">
+                                {{ $notification->data['recipe_title'] }}
+                            </a>
+                        @else
+                            {{ $notification->data['recipe_title'] }}
+                            <span class="text-stone-500">(deleted)</span>
+                        @endif
+
+                        @if (isset($notification->data['rating']))
+                            {{ $notification->data['rating'] }}/5
+                        @elseif (isset($notification->data['user_name']))
+                            to their favorites.
+                        @endif
                     </p>
                     <span class="shrink-0 text-xs text-stone-500">{{ $notification->created_at->diffForHumans() }}</span>
                 </div>
