@@ -17,6 +17,58 @@
         </dl>
     </header>
 
+    @auth
+        <section class="mt-6 rounded-lg border border-stone-200 bg-white p-5">
+            <h2 class="font-semibold">Add to your meal planner</h2>
+
+            <form method="POST" action="{{ route('planner.store') }}" class="mt-3 flex flex-wrap items-end gap-3">
+                @csrf
+
+                <input type="hidden" name="recipe_id" value="{{ $recipe->id }}">
+
+                <label class="text-sm text-stone-600">
+                    Date
+                    <input
+                        type="date"
+                        name="planned_for"
+                        value="{{ now()->toDateString() }}"
+                        required
+                        class="mt-1 block rounded-md border-stone-300 text-sm"
+                    >
+                </label>
+
+                <label class="text-sm text-stone-600">
+                    Meal
+                    <select name="meal_type" required class="mt-1 block rounded-md border-stone-300 text-sm">
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                    </select>
+                </label>
+
+                <label class="text-sm text-stone-600">
+                    Servings
+                    <input
+                        type="number"
+                        name="servings"
+                        min="1"
+                        max="12"
+                        value="{{ min(12, $recipe->servings) }}"
+                        required
+                        class="mt-1 block w-20 rounded-md border-stone-300 text-sm"
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    class="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
+                >
+                    Add to planner
+                </button>
+            </form>
+        </section>
+    @endauth
+
     <div class="mt-8 grid gap-8 md:grid-cols-3">
         <section class="rounded-lg border border-stone-200 bg-white p-5">
             <h2 class="font-semibold">Ingredients</h2>

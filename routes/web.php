@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\MealPlanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -23,5 +24,12 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 
-    // TODO (see README "Work split"): recipes, reviews, favorites, meal plan, shopping list
+    Route::get('/planner', [MealPlanController::class, 'index'])
+    ->name('planner.index');
+
+    Route::post('/planner', [MealPlanController::class, 'store'])
+        ->name('planner.store');
+
+    Route::delete('/planner/{mealPlan}', [MealPlanController::class, 'destroy'])
+        ->name('planner.destroy');
 });
