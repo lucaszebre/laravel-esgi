@@ -58,12 +58,12 @@ class LocalizationTest extends TestCase
         $this->post(route('locale.update'), ['locale' => 'fr']);
         $this->post(route('login'), ['email' => $user->email, 'password' => 'password']);
         $this->assertAuthenticatedAs($user);
-        $this->get(route('home'))->assertSee('Se déconnecter');
+        $this->get(route('home'))->assertSee('Déconnexion');
 
         $this->post(route('logout'));
         $this->assertGuest();
         $this->app->setLocale('en'); // requests of one test share the app: only the session may bring French back
-        $this->get(route('home'))->assertSee('Se connecter');
+        $this->get(route('home'))->assertSee('Connexion');
     }
 
     public function test_validation_errors_and_field_names_are_translated(): void
@@ -136,6 +136,52 @@ class LocalizationTest extends TestCase
         $recipe->delete();
 
         $this->get(route('notifications.index'))->assertOk()->assertSee('(supprimée)');
+    }
+
+    public function test_the_planner_and_shopping_list_are_translated(): void
+    {
+        $user = User::factory()->create();
+        $recipe = Recipe::factory()->create(['title' => 'Ratatouille', 'servings' => 2]);
+        $recipe->ingredients()->attach(Ingredient::factory()->create(['name' => 'tomate']), ['quantity' => 3, 'unit' => Unit::Piece]);
+        $recipe->ingredients()->attach(Ingredient::factory()->create(['name' => 'huile']), ['quantity' => 1, 'unit' => Unit::Tablespoon]);
+        $sunday = now()->endOfWeek();
+
+        $this->withSession(['locale' => 'fr'])->actingAs($user);
+
+        $this->post(route('planner.store'), [
+            'recipe_id' => $recipe->id,
+            'planned_for' => $sunday->toDateString(),
+            'meal_type' => MealType::Dinner->value,
+            'servings' => 4,
+        ])->assertSessionHas('status', 'Votre planning a été enregistré.');
+
+        $this->get(route('planner.index'))
+            ->assertOk()
+            ->assertSee('Dimanche '.$sunday->format('d/m'))
+            ->assertSee('Petit-déjeuner')
+            ->assertSee('4 portion(s)')
+            ->assertSee('data-confirm="Retirer ce repas de votre planning ?"', false);
+
+        $this->get(route('shopping-list.index'))
+            ->assertOk()
+            ->assertSeeTextInOrder(['2 ingrédient(s) à acheter', 'huile', '2', 'c. à s.', 'tomate', '6'])
+            ->assertDontSeeText('pièce');
+
+        $this->get(route('recipes.show', $recipe))->assertSee('<option value="dinner">Dîner</option>', false);
+
+        $this->post(route('planner.store'), ['planned_for' => '2020-01-01'])->assertSessionHasErrors(['recipe_id' => 'Le champ recette est obligatoire.', 'planned_for']);
+    }
+
+    public function test_favorites_and_profiles_are_translated(): void
+    {
+        $recipe = Recipe::factory()->create();
+        $user = User::factory()->create();
+        $user->favorites()->attach($recipe);
+
+        $this->withSession(['locale' => 'fr'])->actingAs($user);
+
+        $this->get(route('favorites.index'))->assertOk()->assertSee('Mes favoris')->assertSee('1 recette favorite');
+        $this->get(route('users.show', $recipe->user))->assertOk()->assertSee('Profil public')->assertSee('Favoris reçus');
     }
 
     public function test_the_api_stays_in_english(): void

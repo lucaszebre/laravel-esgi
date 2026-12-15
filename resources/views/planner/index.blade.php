@@ -1,7 +1,7 @@
-<x-layout title="Weekly meal planner">
+<x-layout :title="__('Weekly meal planner')">
     @if ($errors->any())
         <div class="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            <p class="font-medium">Please correct the following errors:</p>
+            <p class="font-medium">{{ __('Please correct the following errors:') }}</p>
 
             <ul class="mt-2 list-disc pl-5">
                 @foreach ($errors->all() as $error)
@@ -12,7 +12,7 @@
     @endif
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-semibold">Weekly meal planner</h1>
+            <h1 class="text-2xl font-semibold">{{ __('Weekly meal planner') }}</h1>
             <p class="mt-1 text-sm text-stone-600">
                 {{ $weekStart->format('d/m/Y') }} – {{ $weekEnd->format('d/m/Y') }}
             </p>
@@ -23,34 +23,34 @@
                 href="{{ route('planner.index', ['week' => $weekStart->subWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                ← Previous week
+                {{ __('← Previous week') }}
             </a>
 
             <a
                 href="{{ route('planner.index') }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                This week
+                {{ __('This week') }}
             </a>
 
             <a
                 href="{{ route('planner.index', ['week' => $weekStart->addWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-                Next week →
+                {{ __('Next week →') }}
             </a>
         </div>
     </div>
 
     @if ($isPastWeek)
         <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-            This is a past week. Your planner is in read-only mode.
+            {{ __('This is a past week. Your planner is in read-only mode.') }}
         </p>
     @endif
 
     @if ($recipes->isEmpty())
         <p class="mt-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-            No recipes are available yet. Add a recipe before planning your meals.
+            {{ __('No recipes are available yet. Add a recipe before planning your meals.') }}
         </p>
     @endif
 
@@ -63,7 +63,7 @@
 
             <section class="rounded-lg border border-stone-200 bg-white p-4">
                 <h2 class="mb-4 text-lg font-semibold">
-                    {{ $day->format('l d/m') }}
+                    {{ ucfirst($day->translatedFormat('l d/m')) }}
                 </h2>
 
                 <div class="space-y-5">
@@ -80,10 +80,10 @@
                             @if ($plan)
                                 <div class="mt-2 rounded-md bg-emerald-50 p-3">
                                     <p class="font-medium text-emerald-900">
-                                        {{ $plan->recipe?->title ?? 'Deleted recipe' }}
+                                        {{ $plan->recipe?->title ?? __('Deleted recipe') }}
                                     </p>
                                     <p class="mt-1 text-sm text-emerald-800">
-                                        {{ $plan->servings }} serving(s)
+                                        {{ __(':count serving(s)', ['count' => $plan->servings]) }}
                                     </p>
 
                                     @if (!$isPastWeek)
@@ -91,7 +91,7 @@
                                             method="POST"
                                             action="{{ route('planner.destroy', $plan) }}"
                                             class="mt-3"
-                                            onsubmit="return confirm('Remove this meal from your planner?')"
+                                            data-confirm="{{ __('Remove this meal from your planner?') }}"
                                         >
                                             @csrf
                                             @method('DELETE')
@@ -100,14 +100,14 @@
                                                 type="submit"
                                                 class="text-sm font-medium text-red-700 hover:text-red-900"
                                             >
-                                                Remove meal
+                                                {{ __('Remove meal') }}
                                             </button>
                                         </form>
                                     @endif
                                 </div>
                             @else
                                 <p class="mt-2 text-sm text-stone-500">
-                                    No meal planned.
+                                    {{ __('No meal planned.') }}
                                 </p>
                             @endif
 
@@ -132,14 +132,14 @@
                                     >
 
                                     <label class="block text-sm text-stone-600">
-                                        {{ $plan ? 'Replace with' : 'Add a recipe' }}
+                                        {{ $plan ? __('Replace with') : __('Add a recipe') }}
 
                                         <select
                                             name="recipe_id"
                                             required
                                             class="mt-1 w-full rounded-md border-stone-300 text-sm"
                                         >
-                                            <option value="">Choose a recipe</option>
+                                            <option value="">{{ __('Choose a recipe') }}</option>
                                             @foreach ($recipes as $recipe)
                                                 <option
                                                     value="{{ $recipe->id }}"
@@ -152,7 +152,7 @@
                                     </label>
 
                                     <label class="block text-sm text-stone-600">
-                                        Servings
+                                        {{ __('Servings') }}
 
                                         <input
                                             type="number"
@@ -169,7 +169,7 @@
                                         type="submit"
                                         class="rounded-md bg-stone-900 px-3 py-2 text-sm font-medium text-white hover:bg-stone-700"
                                     >
-                                        {{ $plan ? 'Replace meal' : 'Add meal' }}
+                                        {{ $plan ? __('Replace meal') : __('Add meal') }}
                                     </button>
                                 </form>
                             @endif

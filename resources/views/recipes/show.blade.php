@@ -38,7 +38,7 @@
 
     @auth
         <section class="mt-6 rounded-lg border border-stone-200 bg-white p-5">
-            <h2 class="font-semibold">Add to your meal planner</h2>
+            <h2 class="font-semibold">{{ __('Add to your meal planner') }}</h2>
 
             <form method="POST" action="{{ route('planner.store') }}" class="mt-3 flex flex-wrap items-end gap-3">
                 @csrf
@@ -46,7 +46,7 @@
                 <input type="hidden" name="recipe_id" value="{{ $recipe->id }}">
 
                 <label class="text-sm text-stone-600">
-                    Date
+                    {{ __('Date') }}
                     <input
                         type="date"
                         name="planned_for"
@@ -57,16 +57,16 @@
                 </label>
 
                 <label class="text-sm text-stone-600">
-                    Meal
+                    {{ __('Meal') }}
                     <select name="meal_type" required class="mt-1 block rounded-md border-stone-300 text-sm">
-                        <option value="breakfast">Breakfast</option>
-                        <option value="lunch">Lunch</option>
-                        <option value="dinner">Dinner</option>
+                        @foreach (App\Enums\MealType::cases() as $mealType)
+                            <option value="{{ $mealType->value }}">{{ $mealType->label() }}</option>
+                        @endforeach
                     </select>
                 </label>
 
                 <label class="text-sm text-stone-600">
-                    Servings
+                    {{ __('Servings') }}
                     <input
                         type="number"
                         name="servings"
@@ -82,7 +82,7 @@
                     type="submit"
                     class="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
                 >
-                    Add to planner
+                    {{ __('Add to planner') }}
                 </button>
             </form>
             @error('planned_for')
@@ -97,7 +97,7 @@
             @csrf
             <button type="submit"
                     class="rounded-md border border-stone-300 px-4 py-2 text-sm hover:bg-stone-100">
-                {{ $isFavorite ? '♥ Remove from favorites' : '♡ Add to favorites' }}
+                {{ $isFavorite ? '♥ '.__('Remove from favorites') : '♡ '.__('Add to favorites') }}
             </button>
         </form>
     @endauth

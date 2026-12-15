@@ -10,7 +10,7 @@
 </head>
 <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
     <header class="border-b border-stone-200 bg-white">
-        <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+        <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 whitespace-nowrap">
             <div class="flex items-center gap-6">
                 <a href="{{ route('home') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
                 <a href="{{ route('recipes.index') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('recipes.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('recipes.*')])>{{ __('Recipes') }}</a>
@@ -19,7 +19,7 @@
                 @endcan
             </div>
 
-            <div class="flex items-center gap-4 text-sm">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                 @auth
                     <a
                         href="{{ route('planner.index') }}"

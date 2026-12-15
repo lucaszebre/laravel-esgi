@@ -86,7 +86,7 @@ class MealPlanController extends Controller
 
         return redirect()
             ->route('planner.index', ['week' => $week])
-            ->with('status', 'Your meal plan has been saved.');
+            ->with('status', __('Your meal plan has been saved.'));
     }
 
     public function destroy(MealPlan $mealPlan): RedirectResponse
@@ -101,6 +101,6 @@ class MealPlanController extends Controller
 
         return redirect()
             ->route('planner.index', ['week' => $week])
-            ->with('status', 'Meal removed from your planner.');
+            ->with('status', __('Meal removed from your planner.'));
     }
 }
