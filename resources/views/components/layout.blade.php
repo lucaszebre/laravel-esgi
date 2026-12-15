@@ -14,6 +14,9 @@
             <div class="flex items-center gap-6">
                 <a href="{{ route('home') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
                 <a href="{{ route('recipes.index') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('recipes.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('recipes.*')])>Recipes</a>
+                @can('admin')
+                    <a href="{{ route('admin.home') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('admin.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('admin.*')])>Admin</a>
+                @endcan
             </div>
 
             <div class="flex items-center gap-4 text-sm">

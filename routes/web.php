@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\FavoriteController;
@@ -51,6 +52,17 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/favorites', [FavoriteController::class, 'index'])
         ->name('favorites.index');
+});
+
+// Admin area: /admin/..., route names admin.*, custom "admin" middleware (bootstrap/app.php)
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/categories')->name('home');
+
+    Route::resource('categories', Admin\CategoryController::class)->except('show');
+
+    Route::get('/trash', [Admin\TrashController::class, 'index'])->name('trash.index');
+    Route::patch('/trash/{recipe}/restore', [Admin\TrashController::class, 'restore'])->withTrashed()->name('trash.restore');
+    Route::delete('/trash/{recipe}', [Admin\TrashController::class, 'destroy'])->withTrashed()->name('trash.destroy');
 });
 
 Route::get('/users/{user}', [UserProfileController::class, 'show'])
