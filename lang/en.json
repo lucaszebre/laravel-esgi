@@ -1,4 +1,3 @@
-
 {
     "Admin": "Admin",
     "Admin · Categories": "Admin · Categories",
@@ -184,8 +183,6 @@
     "Date": "Date",
     "Meal": "Meal",
     "Add to planner": "Add to planner",
-    "♥ Remove from favorites": "♥ Remove from favorites",
-    "♡ Add to favorites": "♡ Add to favorites",
     "Your meal plan has been saved.": "Your meal plan has been saved.",
     "Meal removed from your planner.": "Meal removed from your planner."
 }
