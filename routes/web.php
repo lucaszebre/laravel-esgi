@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -25,4 +27,15 @@ Route::middleware('auth')->group(function () {
 
     // create, store, edit, update, destroy (index + show are public, above)
     Route::resource('recipes', RecipeController::class)->except(['index', 'show']);
+
+    Route::post('/recipes/{recipe}/favorite', [FavoriteController::class, 'toggle'])
+        ->whereNumber('recipe')
+        ->name('recipes.favorite');
+
+    Route::get('/favorites', [FavoriteController::class, 'index'])
+        ->name('favorites.index');
 });
+
+Route::get('/users/{user}', [UserProfileController::class, 'show'])
+    ->whereNumber('user')
+    ->name('users.show');
