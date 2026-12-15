@@ -25,6 +25,7 @@ class RecipeController extends Controller
             ->withCount('reviews')
             ->filter($filters) // same scope as the website
             ->latest()
+            ->latest('id') // tiebreaker: seeded recipes share the same created_at
             ->paginate(10)
             ->withQueryString();
 

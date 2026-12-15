@@ -134,6 +134,17 @@ class ApiTest extends TestCase
         $this->getJson(route('api.recipes.index', ['page' => 2]))->assertJsonCount(2, 'data');
     }
 
+    public function test_recipes_created_at_the_same_time_keep_a_stable_order_across_pages(): void
+    {
+        $recipes = Recipe::factory()->count(12)->create(['created_at' => now()]);
+
+        $ids = collect([1, 2])->flatMap(
+            fn (int $page) => $this->getJson(route('api.recipes.index', ['page' => $page]))->json('data.*.id'),
+        );
+
+        $this->assertSame($recipes->pluck('id')->sortDesc()->values()->all(), $ids->all());
+    }
+
     public function test_the_recipe_list_is_filtered(): void
     {
         $soups = Category::factory()->create();
