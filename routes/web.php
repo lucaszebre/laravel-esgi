@@ -5,7 +5,9 @@ use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MealPlanController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +38,12 @@ Route::middleware('auth')->group(function () {
         ->name('planner.destroy');
     // create, store, edit, update, destroy (index + show are public, above)
     Route::resource('recipes', RecipeController::class)->except(['index', 'show']);
+
+    // Shallow nested resource: POST /recipes/{recipe}/reviews, DELETE /reviews/{review}
+    Route::resource('recipes.reviews', ReviewController::class)->only(['store', 'destroy'])->shallow();
+
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read', [NotificationController::class, 'markAllAsRead'])->name('notifications.read');
 
     Route::post('/recipes/{recipe}/favorite', [FavoriteController::class, 'toggle'])
         ->whereNumber('recipe')

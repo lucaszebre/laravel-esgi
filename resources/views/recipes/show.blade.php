@@ -126,45 +126,93 @@
         </section>
     </div>
 
-    <section class="mt-10">
+    <section id="reviews" class="mt-10 scroll-mt-6">
         <h2 class="font-semibold">Reviews</h2>
 
-        @if ($recipe->reviews->isEmpty())
-            <p class="mt-3 text-sm text-stone-600">No reviews yet.</p>
-        @else
-            <div class="mt-3 grid gap-8 md:grid-cols-3">
-                <div class="text-sm">
-                    <p class="text-3xl font-semibold">{{ number_format($averageRating, 1) }}</p>
-                    <x-stars :rating="$averageRating" />
-                    <ul class="mt-3 space-y-1">
-                        @foreach ($ratingBreakdown as $stars => $count)
-                            <li class="flex items-center gap-2">
-                                <span class="w-6 text-stone-500">{{ $stars }}★</span>
-                                <span class="h-2 flex-1 rounded bg-stone-200">
-                                    <span class="block h-2 rounded bg-amber-400" style="width: {{ $count / $recipe->reviews->count() * 100 }}%"></span>
-                                </span>
-                                <span class="w-4 text-right text-stone-500">{{ $count }}</span>
+        <div class="mt-3 grid gap-8 md:grid-cols-3">
+            <div class="space-y-6 text-sm">
+                @if ($recipe->reviews->isNotEmpty())
+                    <div>
+                        <p class="text-3xl font-semibold">{{ number_format($averageRating, 1) }}</p>
+                        <x-stars :rating="$averageRating" />
+                        <ul class="mt-3 space-y-1">
+                            @foreach ($ratingBreakdown as $stars => $count)
+                                <li class="flex items-center gap-2">
+                                    <span class="w-6 text-stone-500">{{ $stars }}★</span>
+                                    <span class="h-2 flex-1 rounded bg-stone-200">
+                                        <span class="block h-2 rounded bg-amber-400" style="width: {{ $count / $recipe->reviews->count() * 100 }}%"></span>
+                                    </span>
+                                    <span class="w-4 text-right text-stone-500">{{ $count }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @guest
+                    <p class="text-stone-600"><a href="{{ route('login') }}" class="underline">Log in</a> to leave a review.</p>
+                @else
+                    @if ($userReview)
+                        <p class="text-stone-600">You rated this recipe {{ $userReview->rating }}/5.</p>
+                        @error('rating') <p class="text-red-600">{{ $message }}</p> @enderror
+                    @elsecan('create', [App\Models\Review::class, $recipe])
+                        <form method="POST" action="{{ route('recipes.reviews.store', $recipe) }}" class="rounded-lg border border-stone-200 bg-white p-4">
+                            @csrf
+                            <fieldset>
+                                <legend class="font-medium text-stone-700">Your rating</legend>
+                                <div class="mt-2 flex gap-3">
+                                    @foreach (range(1, 5) as $stars)
+                                        <label class="flex items-center gap-1">
+                                            <input type="radio" name="rating" value="{{ $stars }}" @checked(old('rating') == $stars) required>
+                                            {{ $stars }}★
+                                        </label>
+                                    @endforeach
+                                </div>
+                                @error('rating') <p class="mt-1 text-red-600">{{ $message }}</p> @enderror
+                            </fieldset>
+
+                            <label for="comment" class="mt-4 block font-medium text-stone-700">Comment <span class="font-normal text-stone-500">(optional)</span></label>
+                            <textarea id="comment" name="comment" rows="3" maxlength="1000" class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 focus:border-stone-500 focus:outline-none">{{ old('comment') }}</textarea>
+                            @error('comment') <p class="mt-1 text-red-600">{{ $message }}</p> @enderror
+
+                            <button type="submit" class="mt-3 rounded-md bg-stone-900 px-4 py-2 text-white hover:bg-stone-700">Post review</button>
+                        </form>
+                    @else
+                        <p class="text-stone-600">This is your recipe, so you can't review it.</p>
+                    @endif
+                @endguest
+            </div>
+
+            <div class="md:col-span-2">
+                @if ($recipe->reviews->isEmpty())
+                    <p class="text-sm text-stone-600">No reviews yet.</p>
+                @else
+                    <ul class="space-y-4">
+                        @foreach ($recipe->reviews as $review)
+                            <li class="rounded-lg border border-stone-200 bg-white p-4 text-sm">
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="font-medium">{{ $review->user->name }}</span>
+                                    <span class="flex items-center gap-3 text-xs text-stone-500">
+                                        {{ $review->created_at->diffForHumans() }}
+                                        @can('delete', $review)
+                                            <form method="POST" action="{{ route('reviews.destroy', $review) }}" data-confirm="Delete your review?">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-red-700 underline">Delete</button>
+                                            </form>
+                                        @endcan
+                                    </span>
+                                </div>
+                                <x-stars :rating="$review->rating" class="text-amber-500" />
+                                @if ($review->comment)
+                                    <p class="mt-1 text-stone-700">{{ $review->comment }}</p>
+                                @endif
                             </li>
                         @endforeach
                     </ul>
-                </div>
-
-                <ul class="space-y-4 md:col-span-2">
-                    @foreach ($recipe->reviews as $review)
-                        <li class="rounded-lg border border-stone-200 bg-white p-4 text-sm">
-                            <div class="flex items-center justify-between">
-                                <span class="font-medium">{{ $review->user->name }}</span>
-                                <span class="text-xs text-stone-500">{{ $review->created_at->diffForHumans() }}</span>
-                            </div>
-                            <x-stars :rating="$review->rating" class="text-amber-500" />
-                            @if ($review->comment)
-                                <p class="mt-1 text-stone-700">{{ $review->comment }}</p>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
+                @endif
             </div>
-        @endif
+        </div>
     </section>
 
     @if ($related->isNotEmpty())

@@ -34,9 +34,9 @@ class DatabaseSeeder extends Seeder
             $recipe->user()->associate($authors->random())->save();
         });
 
-        // Each "other" user reviews a few distinct recipes (unique user/recipe).
+        // Each "other" user reviews a few distinct recipes (unique user/recipe), never their own.
         $others->each(function (User $user) use ($recipes) {
-            $recipes->random(3)->each(fn (Recipe $recipe) => Review::factory()->create([
+            $recipes->where('user_id', '!=', $user->id)->shuffle()->take(3)->each(fn (Recipe $recipe) => Review::factory()->create([
                 'user_id' => $user->id,
                 'recipe_id' => $recipe->id,
             ]));
