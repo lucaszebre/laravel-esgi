@@ -36,7 +36,7 @@ class RecipeSeeder extends Seeder
             $recipe->save();
 
             foreach ($data['ingredients'] as [$name, $quantity, $unit]) {
-                $ingredient = Ingredient::firstOrCreate(['name' => $name]);
+                $ingredient = Ingredient::findOrCreateByName($name);
                 $recipe->ingredients()->attach($ingredient->id, [
                     'quantity' => $quantity,
                     'unit' => $unit,
