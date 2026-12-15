@@ -67,6 +67,16 @@ class Recipe extends Model
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
 
+    /**
+     * Public URL of the uploaded image, or null. Files live in storage/app/public and are
+     * served through the public/storage symlink (`php artisan storage:link`).
+     * asset() follows the current host/port, unlike Storage::url() which uses APP_URL.
+     */
+    public function imageUrl(): ?string
+    {
+        return $this->image_path ? asset('storage/'.$this->image_path) : null;
+    }
+
     /** Local scope: Recipe::quick()->get() => recipes ready in $minutes or less. */
     public function scopeQuick(Builder $query, int $minutes = 30): void
     {

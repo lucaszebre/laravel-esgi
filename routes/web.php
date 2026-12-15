@@ -25,6 +25,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 
+    // create, store, edit, update, destroy (index + show are public, above)
+    Route::resource('recipes', RecipeController::class)->except(['index', 'show']);
+
     Route::post('/recipes/{recipe}/favorite', [FavoriteController::class, 'toggle'])
         ->whereNumber('recipe')
         ->name('recipes.favorite');

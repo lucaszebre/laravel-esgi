@@ -1,7 +1,10 @@
 @props(['recipe'])
 
 {{-- Expects $recipe with user + category loaded and reviews_avg_rating (withAvg). --}}
-<article {{ $attributes->merge(['class' => 'relative rounded-lg border border-stone-200 bg-white p-4 transition hover:border-stone-400']) }}>
+<article {{ $attributes->merge(['class' => 'relative overflow-hidden rounded-lg border border-stone-200 bg-white p-4 transition hover:border-stone-400']) }}>
+    @if ($recipe->image_path)
+        <img src="{{ $recipe->imageUrl() }}" alt="" class="-mx-4 -mt-4 mb-3 aspect-video w-[calc(100%+2rem)] max-w-none object-cover">
+    @endif
     @auth
         @php
             $isFavorite = auth()->user()->favorites->contains('id', $recipe->id);
