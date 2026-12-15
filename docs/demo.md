@@ -53,10 +53,10 @@ en les suivant, on obtient toujours **10 tomates**.
 
 ### 4. Planifier (Pauline, 1 min 20) : fenêtre A
 
-- **Planning des repas**, puis **semaine suivante** (elle est vide).
-- Lundi, déjeuner : `Tomato basil pasta`, **4** portions, ajouter.
-- Mardi, dîner : `Ratatouille`, **2** portions, ajouter.
-- **Liste de courses**, puis **semaine suivante** : montrer la ligne **tomato : 10**.
+- Ouvrir **Planning des repas**, puis cliquer sur **Semaine suivante** (elle est vide).
+- Lundi, **Déjeuner** : choisir `Tomato basil pasta`, saisir **4** dans **Portions**, puis cliquer sur **Ajouter le repas**.
+- Mardi, **Dîner** : choisir `Ratatouille`, saisir **2** dans **Portions**, puis cliquer sur **Ajouter le repas**.
+- Ouvrir **Liste de courses**, puis cliquer sur **Semaine suivante** : montrer la ligne **tomato : 10**.
 - *À dire : « Les pâtes sont écrites pour 2 et prévues pour 4, donc 8 tomates. La ratatouille est écrite pour 4
   et prévue pour 2, donc 2 tomates. Total : 10. »*
 
