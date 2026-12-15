@@ -88,3 +88,87 @@ factories and seeders.
 
 The remaining work is in the [GitHub issues](../../issues), split evenly between Lucas and
 Pauline. One branch and one pull request per issue; the other person reviews.
+
+## Weekly meal plan reminders
+
+The application sends weekly email reminders to users who have not planned any meals for the following calendar week.
+
+The reminder checks the period from **Monday to Sunday** and is scheduled to run every **Sunday at 18:00**.
+
+### How it works
+
+- The `meal-plan:reminders` Artisan command identifies users who have no meal plans scheduled for the following week.
+- Users who already have at least one planned meal during that period are excluded.
+- Notifications are sent by email using the `PlanYourWeekNotification` Laravel notification.
+- Notifications implement `ShouldQueue`, so emails are processed asynchronously through Laravel's queue system.
+- Users are processed in chunks of 100 to avoid loading all matching users into memory at once.
+
+### Configuration
+
+The application uses the database queue driver by default:
+
+```env
+QUEUE_CONNECTION=database
+```
+
+For local development, the mailer is configured to write emails to the application log:
+
+```env
+MAIL_MAILER=log
+```
+
+This allows you to test notifications without configuring an external mail service. Generated email content can be inspected in `storage/logs/laravel.log`.
+
+### Running locally
+
+To run the scheduled tasks locally, start the Laravel scheduler:
+
+```bash
+php artisan schedule:work
+```
+
+To process queued email notifications, open a **second terminal** and start the queue worker:
+
+```bash
+php artisan queue:work
+```
+
+Both processes must remain running while testing the complete reminder workflow.
+
+### Preview reminders (dry run)
+
+To see which users would receive a reminder without actually sending or queueing notifications, run:
+
+```bash
+php artisan meal-plan:reminders --dry-run
+```
+
+The command displays the users concerned and the date range being checked.
+
+### Run the reminder manually
+
+To execute the reminder command immediately instead of waiting for the scheduled Sunday execution:
+
+```bash
+php artisan meal-plan:reminders
+```
+
+Matching users will have their email notifications added to the queue.
+
+### Check the scheduled tasks
+
+To list the application's scheduled tasks and their next execution times:
+
+```bash
+php artisan schedule:list
+```
+
+### Run the tests
+
+To run the automated test suite:
+
+```bash
+php artisan test
+```
+
+The reminder feature tests cover user selection, exclusion of users who already have a meal planned, and dry-run mode.
