@@ -12,11 +12,7 @@
                 href="{{ route('shopping-list.index', ['week' => $weekStart->subWeek()->toDateString()]) }}"
                 class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm hover:bg-stone-100"
             >
-<<<<<<< HEAD
-                ← {{ __('Previous week') }}
-=======
                 {{ __('← Previous week') }}
->>>>>>> 65c9c66872f2de09413a4b79f74fb0fa76055e90
             </a>
 
             <a
