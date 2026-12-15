@@ -9,6 +9,7 @@ use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +38,8 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/planner/{mealPlan}', [MealPlanController::class, 'destroy'])
         ->name('planner.destroy');
+    Route::get('/shopping-list', [ShoppingListController::class, 'index'])
+        ->name('shopping-list.index');
     // create, store, edit, update, destroy (index + show are public, above)
     Route::resource('recipes', RecipeController::class)->except(['index', 'show']);
 
