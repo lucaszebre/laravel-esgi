@@ -28,6 +28,7 @@
                     >
                         Meal planner
                     </a>
+                    <a href="{{ route('recipes.create') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">New recipe</a>
                     <span class="text-stone-600">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

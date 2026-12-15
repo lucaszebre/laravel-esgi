@@ -1,5 +1,24 @@
 <x-layout :title="$recipe->title">
-    <a href="{{ route('recipes.index') }}" class="text-sm text-stone-600 hover:text-stone-900">← All recipes</a>
+    <div class="flex items-center justify-between">
+        <a href="{{ route('recipes.index') }}" class="text-sm text-stone-600 hover:text-stone-900">← All recipes</a>
+
+        <div class="flex items-center gap-3 text-sm">
+            @can('update', $recipe)
+                <a href="{{ route('recipes.edit', $recipe) }}" class="rounded-md border border-stone-300 bg-white px-3 py-1.5 hover:border-stone-500">Edit</a>
+            @endcan
+            @can('delete', $recipe)
+                <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" data-confirm="Delete this recipe?">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="rounded-md border border-red-200 bg-white px-3 py-1.5 text-red-700 hover:border-red-400">Delete</button>
+                </form>
+            @endcan
+        </div>
+    </div>
+
+    @if ($recipe->image_path)
+        <img src="{{ $recipe->imageUrl() }}" alt="{{ $recipe->title }}" class="mt-4 aspect-[3/1] w-full rounded-lg object-cover">
+    @endif
 
     <header class="mt-4">
         <p class="text-xs uppercase tracking-wide text-stone-500">{{ $recipe->category?->name ?? 'Uncategorized' }}</p>
@@ -67,6 +86,17 @@
                 </button>
             </form>
         </section>
+        @php
+            $isFavorite = auth()->user()->favorites->contains('id', $recipe->id);
+        @endphp
+
+        <form method="POST" action="{{ route('recipes.favorite', $recipe) }}" class="mt-4">
+            @csrf
+            <button type="submit"
+                    class="rounded-md border border-stone-300 px-4 py-2 text-sm hover:bg-stone-100">
+                {{ $isFavorite ? '♥ Remove from favorites' : '♡ Add to favorites' }}
+            </button>
+        </form>
     @endauth
 
     <div class="mt-8 grid gap-8 md:grid-cols-3">
