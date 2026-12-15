@@ -26,10 +26,10 @@
         <p class="mt-2 max-w-2xl text-stone-600">{{ $recipe->description }}</p>
 
         <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <div><dt class="inline text-stone-500">Time</dt> <dd class="inline font-medium">{{ $recipe->prep_minutes }} min</dd></div>
-            <div><dt class="inline text-stone-500">Serves</dt> <dd class="inline font-medium">{{ $recipe->servings }}</dd></div>
-            <div><dt class="inline text-stone-500">Difficulty</dt> <dd class="inline font-medium">{{ $recipe->difficulty->label() }}</dd></div>
-            <div><dt class="inline text-stone-500">By</dt> <dd class="inline font-medium">{{ $recipe->user->name }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('Time') }}</dt> <dd class="inline font-medium">{{ $recipe->prepTime }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('Serves') }}</dt> <dd class="inline font-medium">{{ $recipe->servings }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('Difficulty') }}</dt> <dd class="inline font-medium">{{ $recipe->difficulty->label() }}</dd></div>
+            <div><dt class="inline text-stone-500">{{ __('By') }}</dt> <dd class="inline font-medium">{{ $recipe->user->name }}</dd></div>
             @if ($averageRating)
                 <div><dt class="sr-only">{{ __('Rating') }}</dt> <dd class="inline"><x-stars :rating="$averageRating" /> <span class="text-stone-500">({{ $recipe->reviews->count() }})</span></dd></div>
             @endif
@@ -116,10 +116,9 @@
         </section>
 
         <section class="md:col-span-2">
-            <h2 class="font-semibold">Instructions</h2>
-            {{-- Issue #11 replaces this with a $recipe->steps accessor. --}}
+            <h2 class="font-semibold">{{ __('Instructions') }}</h2>
             <ol class="mt-3 list-decimal space-y-2 pl-5 text-stone-700">
-                @foreach (Str::of($recipe->instructions)->explode("\n")->map(fn ($line) => trim($line))->filter() as $step)
+                @foreach ($recipe->steps as $step)
                     <li>{{ $step }}</li>
                 @endforeach
             </ol>

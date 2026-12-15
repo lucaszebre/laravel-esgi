@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
@@ -35,11 +34,6 @@ class TrashController extends Controller
     {
         // Only recipes already in the trash: a stale tab must not erase a restored recipe.
         abort_unless($recipe->trashed(), 404);
-
-        // Issue #11 moves this into a RecipeObserver (forceDeleted event).
-        if ($recipe->image_path) {
-            Storage::disk('public')->delete($recipe->image_path);
-        }
 
         $recipe->forceDelete();
 

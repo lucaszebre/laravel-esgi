@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use App\Enums\Difficulty;
+use App\Observers\RecipeObserver;
 use Database\Factories\RecipeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+#[ObservedBy([RecipeObserver::class])]
 #[Fillable([
     'category_id', 'title', 'description', 'instructions',
     'servings', 'prep_minutes', 'difficulty', 'image_path',
@@ -93,5 +97,40 @@ class Recipe extends Model
     public function scopeQuick(Builder $query, int $minutes = 30): void
     {
         $query->where('prep_minutes', '<=', $minutes);
+    }
+
+    /**
+     * Format preparation time: 90 -> "1h30", 20 -> "20 min".
+     */
+    protected function prepTime(): Attribute
+    {
+        return Attribute::make(
+            get: function (): string {
+                $minutes = $this->prep_minutes;
+                $hours = intdiv($minutes, 60);
+                $remainingMinutes = $minutes % 60;
+
+                if ($hours === 0) {
+                    return "{$minutes} min";
+                }
+
+                return $remainingMinutes === 0
+                    ? "{$hours}h"
+                    : sprintf('%dh%02d', $hours, $remainingMinutes);
+            },
+        );
+    }
+
+    /**
+     * Split instructions into a clean collection of steps.
+     */
+    protected function steps(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => collect(preg_split('/\r\n|\r|\n/', $this->instructions))
+                ->map(fn (string $step) => trim($step))
+                ->filter()
+                ->values(),
+        );
     }
 }

@@ -13,15 +13,23 @@
         @forelse ($notifications as $notification)
             <li @class(['rounded-lg border p-4 text-sm', 'border-amber-300 bg-amber-50' => $notification->unread(), 'border-stone-200 bg-white' => $notification->read()])>
                 <div class="flex items-center justify-between gap-4">
+                    @php
+                        // The whole sentence is translated at once (word order differs in French), with the recipe link
+                        // as a placeholder. It is printed unescaped, so every user text in it goes through e().
+                        $data = $notification->data;
+                        $isReview = isset($data['rating']);
+                        $recipeUrl = route('recipes.show', $data['recipe_id']).($isReview ? '#reviews' : '');
+                        $recipe = $liveRecipeIds->contains($data['recipe_id'])
+                            ? '<a href="'.e($recipeUrl).'" class="underline">'.e($data['recipe_title']).'</a>'
+                            : e($data['recipe_title']).' <span class="text-stone-500">'.e(__('(deleted)')).'</span>';
+                        $name = '<span class="font-medium">'.e($isReview ? $data['reviewer_name'] : $data['user_name']).'</span>';
+                    @endphp
                     <p>
-                        <span class="font-medium">{{ $notification->data['reviewer_name'] }}</span>
-                        rated
-                        @if ($liveRecipeIds->contains($notification->data['recipe_id']))
-                            <a href="{{ route('recipes.show', $notification->data['recipe_id']) }}#reviews" class="underline">{{ $notification->data['recipe_title'] }}</a>
+                        @if ($isReview)
+                            {!! __(':name rated :recipe :rating/5', ['name' => $name, 'recipe' => $recipe, 'rating' => (int) $data['rating']]) !!}
                         @else
-                            {{ $notification->data['recipe_title'] }} <span class="text-stone-500">(deleted)</span>
+                            {!! __(':name added your recipe :recipe to their favorites.', ['name' => $name, 'recipe' => $recipe]) !!}
                         @endif
-                        {{ $notification->data['rating'] }}/5
                     </p>
                     <span class="shrink-0 text-xs text-stone-500">{{ $notification->created_at->diffForHumans() }}</span>
                 </div>

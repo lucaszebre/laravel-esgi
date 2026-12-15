@@ -115,6 +115,29 @@ class LocalizationTest extends TestCase
         $this->get(route('admin.categories.edit', $category))->assertOk()->assertDontSee('<script>x</script>', false);
     }
 
+    /** The sentence is printed unescaped (it contains a link): names and titles must be escaped by the view. */
+    public function test_notifications_are_translated_and_escaped(): void
+    {
+        $recipe = Recipe::factory()->create(['title' => 'Soupe <b>maison</b>']);
+        $fan = User::factory()->create(['name' => 'Zoé <script>x</script>']);
+
+        $this->withSession(['locale' => 'fr'])->actingAs($fan);
+        $this->post(route('recipes.favorite', $recipe));
+        $this->post(route('recipes.reviews.store', $recipe), ['rating' => 4]);
+
+        $this->actingAs($recipe->user)->get(route('notifications.index'))
+            ->assertOk()
+            ->assertSeeText('a ajouté votre recette Soupe <b>maison</b> à ses favoris.')
+            ->assertSeeText('a donné la note de 4/5 à Soupe <b>maison</b>')
+            ->assertSee(route('recipes.show', $recipe).'#reviews', false)
+            ->assertDontSee('<script>x</script>', false)
+            ->assertDontSee('<b>maison</b>', false);
+
+        $recipe->delete();
+
+        $this->get(route('notifications.index'))->assertOk()->assertSee('(supprimée)');
+    }
+
     public function test_the_api_stays_in_english(): void
     {
         $this->withSession(['locale' => 'fr'])

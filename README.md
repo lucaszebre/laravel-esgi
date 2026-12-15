@@ -119,6 +119,9 @@ Beyond the required list:
 | Middleware | `EnsureUserIsAdmin` (`admin` alias), `SetLocale` (added to the `web` group), both registered in `bootstrap/app.php` |
 | Localization | `lang/`, `SetLocale`, `LocaleController` (see below) |
 | File uploads | recipe photos on the `public` disk (`RecipeController`) |
+| Accessors and mutators | `Recipe::prepTime`, `Recipe::steps`, `User::initials`, `Ingredient::name` |
+| Events and listeners | `RecipeFavorited` → `NotifyAuthorOfFavorite` |
+| Model observer | `RecipeObserver` (`forceDeleted`: deletes the photo) |
 | Notifications | `app/Notifications` (database and mail channels, queued reminder) |
 | Artisan command, scheduler, queue | `SendMealPlanReminders`, `routes/console.php` |
 | API resources, Sanctum tokens, rate limiting | `app/Http/Resources`, `app/Http/Controllers/Api`, `AppServiceProvider` |
@@ -230,3 +233,17 @@ php artisan test
 ```
 
 The reminder feature tests cover user selection, exclusion of users who already have a meal planned, and dry-run mode.
+
+## Events and listeners
+
+The application dispatches the `RecipeFavorited` event when a user adds a recipe to their favorites.
+
+The `NotifyAuthorOfFavorite` listener sends a database notification to the recipe author.
+
+The `RecipeObserver` automatically deletes the recipe image when a recipe is permanently deleted.
+
+To list all registered events and listeners:
+
+```bash
+php artisan event:list
+```

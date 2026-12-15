@@ -49,7 +49,12 @@
                             <span class="ml-1 rounded-full bg-amber-500 px-1.5 py-0.5 text-xs font-semibold text-white">{{ $unread }}</span>
                         @endif
                     </a>
-                    <span class="text-stone-600">{{ auth()->user()->name }}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-200 text-xs font-semibold text-stone-700">
+                            {{ auth()->user()->initials }}
+                        </span>
+                        <span class="text-stone-600">{{ auth()->user()->name }}</span>
+                    </div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="text-stone-600 hover:text-stone-900">{{ __('Log out') }}</button>

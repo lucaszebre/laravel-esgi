@@ -139,5 +139,11 @@
     "to": "to",
     "of": "of",
     "results": "results",
-    "Go to page :page": "Go to page :page"
+    "Go to page :page": "Go to page :page",
+    "Time": "Time",
+    "Serves": "Serves",
+    "By": "By",
+    "(deleted)": "(deleted)",
+    ":name rated :recipe :rating/5": ":name rated :recipe :rating/5",
+    ":name added your recipe :recipe to their favorites.": ":name added your recipe :recipe to their favorites."
 }

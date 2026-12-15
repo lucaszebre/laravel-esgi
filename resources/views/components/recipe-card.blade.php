@@ -27,7 +27,7 @@
     </h2>
     <p class="mt-2 line-clamp-2 text-sm text-stone-600">{{ $recipe->description }}</p>
     <p class="mt-3 text-xs text-stone-500">
-        {{ $recipe->prep_minutes }} min · {{ $recipe->difficulty->label() }}
+        {{ $recipe->prepTime }} · {{ $recipe->difficulty->label() }}
         @if ($recipe->reviews_avg_rating)
             · ★ {{ number_format($recipe->reviews_avg_rating, 1) }}
         @endif
