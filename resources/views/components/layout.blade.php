@@ -18,6 +18,16 @@
 
             <div class="flex items-center gap-4 text-sm">
                 @auth
+                    <a
+                        href="{{ route('planner.index') }}"
+                        @class([
+                            'text-sm',
+                            'font-medium text-stone-900' => request()->routeIs('planner.*'),
+                            'text-stone-600 hover:text-stone-900' => ! request()->routeIs('planner.*'),
+                        ])
+                    >
+                        Meal planner
+                    </a>
                     <a href="{{ route('recipes.create') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">New recipe</a>
                     <span class="text-stone-600">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
