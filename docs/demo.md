@@ -53,7 +53,7 @@ en les suivant, on obtient toujours **10 tomates**.
 
 ### 4. Planifier (Pauline, 1 min 20) : fenêtre A
 
-- Ouvrir **Planning des repas**, puis cliquer sur **Semaine suivante** (elle est vide).
+- Ouvrir **Planning**, puis cliquer sur **Semaine suivante** (elle est vide).
 - Lundi, **Déjeuner** : choisir `Tomato basil pasta`, saisir **4** dans **Portions**, puis cliquer sur **Ajouter le repas**.
 - Mardi, **Dîner** : choisir `Ratatouille`, saisir **2** dans **Portions**, puis cliquer sur **Ajouter le repas**.
 - Ouvrir **Liste de courses**, puis cliquer sur **Semaine suivante** : montrer la ligne **tomato : 10**.

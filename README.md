@@ -5,6 +5,14 @@ ESGI Laravel project (binôme: Lucas & Pauline).
 Users share recipes, review and save their favorites, plan their meals for the week,
 and get a **shopping list** generated from that week's meal plan.
 
+## Screenshots
+
+| Recipes: search and filters | Recipe page: ingredients, steps, reviews |
+|---|---|
+| ![Recipe list with the search and filter form](docs/screenshots/recipes.png) | ![Recipe page for Tomato basil pasta](docs/screenshots/recipe.png) |
+| **Weekly meal planner** | **Shopping list** (site in French) |
+| ![Meal planner with two meals planned](docs/screenshots/planner.png) | ![Shopping list in French, with 10 tomatoes added up from two recipes](docs/screenshots/shopping-list.png) |
+
 ## Setup
 
 Requirements: PHP 8.3+, Composer, Node 20+. The database is SQLite (a single file, no server).
