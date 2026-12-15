@@ -26,7 +26,7 @@ class CategoryController extends Controller
     {
         $category = Category::create($request->validated());
 
-        return redirect()->route('admin.categories.index')->with('status', "Category \"{$category->name}\" created.");
+        return redirect()->route('admin.categories.index')->with('status', __('Category ":name" created.', ['name' => $category->name]));
     }
 
     public function edit(Category $category): View
@@ -38,7 +38,7 @@ class CategoryController extends Controller
     {
         $category->update($request->validated());
 
-        return redirect()->route('admin.categories.index')->with('status', "Category renamed to \"{$category->name}\".");
+        return redirect()->route('admin.categories.index')->with('status', __('Category renamed to ":name".', ['name' => $category->name]));
     }
 
     /** Its recipes are kept and become "Uncategorized" (category_id foreign key is nullOnDelete). */
@@ -46,6 +46,6 @@ class CategoryController extends Controller
     {
         $category->delete();
 
-        return redirect()->route('admin.categories.index')->with('status', "Category \"{$category->name}\" deleted.");
+        return redirect()->route('admin.categories.index')->with('status', __('Category ":name" deleted.', ['name' => $category->name]));
     }
 }

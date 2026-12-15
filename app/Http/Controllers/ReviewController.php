@@ -23,12 +23,12 @@ class ReviewController extends Controller
             $review->save();
         } catch (UniqueConstraintViolationException) {
             // Double submit: both requests passed the after() check, the unique index stopped the second.
-            throw ValidationException::withMessages(['rating' => 'You have already reviewed this recipe.']);
+            throw ValidationException::withMessages(['rating' => __('You have already reviewed this recipe.')]);
         }
 
         $recipe->user->notify(new NewReviewNotification($review));
 
-        return redirect()->to(route('recipes.show', $recipe).'#reviews')->with('status', 'Thanks for your review!');
+        return redirect()->to(route('recipes.show', $recipe).'#reviews')->with('status', __('Thanks for your review!'));
     }
 
     public function destroy(Review $review): RedirectResponse
@@ -37,6 +37,6 @@ class ReviewController extends Controller
 
         $review->delete();
 
-        return redirect()->to(route('recipes.show', $review->recipe_id).'#reviews')->with('status', 'Your review was deleted.');
+        return redirect()->to(route('recipes.show', $review->recipe_id).'#reviews')->with('status', __('Your review was deleted.'));
     }
 }

@@ -13,9 +13,9 @@
         <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <div class="flex items-center gap-6">
                 <a href="{{ route('home') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
-                <a href="{{ route('recipes.index') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('recipes.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('recipes.*')])>Recipes</a>
+                <a href="{{ route('recipes.index') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('recipes.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('recipes.*')])>{{ __('Recipes') }}</a>
                 @can('admin')
-                    <a href="{{ route('admin.home') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('admin.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('admin.*')])>Admin</a>
+                    <a href="{{ route('admin.home') }}" @class(['text-sm', 'font-medium text-stone-900' => request()->routeIs('admin.*'), 'text-stone-600 hover:text-stone-900' => ! request()->routeIs('admin.*')])>{{ __('Admin') }}</a>
                 @endcan
             </div>
 
@@ -29,7 +29,7 @@
                             'text-stone-600 hover:text-stone-900' => ! request()->routeIs('planner.*'),
                         ])
                     >
-                        Meal planner
+                        {{ __('Meal planner') }}
                     </a>
                     <a
                         href="{{ route('shopping-list.index') }}"
@@ -39,12 +39,12 @@
                             'text-stone-600 hover:text-stone-900' => ! request()->routeIs('shopping-list.*'),
                         ])
                     >
-                        Shopping list
+                        {{ __('Shopping list') }}
                     </a>
-                    <a href="{{ route('recipes.create') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">New recipe</a>
+                    <a href="{{ route('recipes.create') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">{{ __('New recipe') }}</a>
                     @php($unread = auth()->user()->unreadNotifications()->count())
-                    <a href="{{ route('notifications.index') }}" class="relative text-stone-600 hover:text-stone-900" aria-label="Notifications ({{ $unread }} unread)">
-                        Notifications
+                    <a href="{{ route('notifications.index') }}" class="relative text-stone-600 hover:text-stone-900" aria-label="{{ __('Notifications (:count unread)', ['count' => $unread]) }}">
+                        {{ __('Notifications') }}
                         @if ($unread)
                             <span class="ml-1 rounded-full bg-amber-500 px-1.5 py-0.5 text-xs font-semibold text-white">{{ $unread }}</span>
                         @endif
@@ -52,12 +52,22 @@
                     <span class="text-stone-600">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="text-stone-600 hover:text-stone-900">Log out</button>
+                        <button type="submit" class="text-stone-600 hover:text-stone-900">{{ __('Log out') }}</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="text-stone-600 hover:text-stone-900">Log in</a>
-                    <a href="{{ route('register') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">Sign up</a>
+                    <a href="{{ route('login') }}" class="text-stone-600 hover:text-stone-900">{{ __('Log in') }}</a>
+                    <a href="{{ route('register') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">{{ __('Sign up') }}</a>
                 @endauth
+
+                {{-- One button per other language (config/app.php: locales) --}}
+                <form method="POST" action="{{ route('locale.update') }}" class="flex gap-2">
+                    @csrf
+                    @foreach (config('app.locales') as $code => $language)
+                        @continue($code === app()->getLocale())
+                        <button type="submit" name="locale" value="{{ $code }}" lang="{{ $code }}" aria-label="{{ $language }}" title="{{ $language }}"
+                                class="rounded-md border border-stone-300 px-2 py-1 text-xs font-medium text-stone-600 uppercase hover:border-stone-500">{{ $code }}</button>
+                    @endforeach
+                </form>
             </div>
         </nav>
     </header>

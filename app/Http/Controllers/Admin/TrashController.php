@@ -27,7 +27,7 @@ class TrashController extends Controller
 
         $recipe->restore();
 
-        return redirect()->route('admin.trash.index')->with('status', "\"{$recipe->title}\" was restored.");
+        return redirect()->route('admin.trash.index')->with('status', __('":title" was restored.', ['title' => $recipe->title]));
     }
 
     /** Permanently delete the recipe (its ingredients pivot rows and reviews cascade in the database). */
@@ -43,6 +43,6 @@ class TrashController extends Controller
 
         $recipe->forceDelete();
 
-        return redirect()->route('admin.trash.index')->with('status', "\"{$recipe->title}\" was permanently deleted.");
+        return redirect()->route('admin.trash.index')->with('status', __('":title" was permanently deleted.', ['title' => $recipe->title]));
     }
 }

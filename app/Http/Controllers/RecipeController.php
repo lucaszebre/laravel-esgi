@@ -89,7 +89,7 @@ class RecipeController extends Controller
 
         $recipe->ingredients()->sync($this->ingredientPivotData($request->ingredientRows()));
 
-        return redirect()->route('recipes.show', $recipe)->with('status', 'Recipe created.');
+        return redirect()->route('recipes.show', $recipe)->with('status', __('Recipe created.'));
     }
 
     /** GET /recipes/{recipe}/edit */
@@ -121,7 +121,7 @@ class RecipeController extends Controller
             Storage::disk('public')->delete($oldImage);
         }
 
-        return redirect()->route('recipes.show', $recipe)->with('status', 'Recipe updated.');
+        return redirect()->route('recipes.show', $recipe)->with('status', __('Recipe updated.'));
     }
 
     /** DELETE /recipes/{recipe}: soft delete, so the image is kept (the recipe can be restored). */
@@ -131,7 +131,7 @@ class RecipeController extends Controller
 
         $recipe->delete();
 
-        return redirect()->route('recipes.index')->with('status', "\"{$recipe->title}\" was deleted.");
+        return redirect()->route('recipes.index')->with('status', __('":title" was deleted.', ['title' => $recipe->title]));
     }
 
     /**

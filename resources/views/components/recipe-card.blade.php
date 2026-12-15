@@ -14,14 +14,14 @@
             class="absolute right-3 top-3 z-10">
             @csrf
             <button type="submit"
-                    aria-label="{{ $isFavorite ? 'Remove from favorites' : 'Add to favorites' }}"
-                    title="{{ $isFavorite ? 'Remove from favorites' : 'Add to favorites' }}"
+                    aria-label="{{ $isFavorite ? __('Remove from favorites') : __('Add to favorites') }}"
+                    title="{{ $isFavorite ? __('Remove from favorites') : __('Add to favorites') }}"
                     class="rounded-full bg-white px-3 py-1 text-xl shadow hover:bg-stone-100">
                 {{ $isFavorite ? '♥' : '♡' }}
             </button>
         </form>
     @endauth
-    <p class="text-xs uppercase tracking-wide text-stone-500">{{ $recipe->category?->name ?? 'Uncategorized' }}</p>
+    <p class="text-xs uppercase tracking-wide text-stone-500">{{ $recipe->category?->name ?? __('Uncategorized') }}</p>
     <h2 class="mt-1 font-semibold">
         <a href="{{ route('recipes.show', $recipe) }}" class="after:absolute after:inset-0">{{ $recipe->title }}</a>
     </h2>
@@ -31,7 +31,7 @@
         @if ($recipe->reviews_avg_rating)
             · ★ {{ number_format($recipe->reviews_avg_rating, 1) }}
         @endif
-        · by
+        · {{ __('by') }}
         <a href="{{ route('users.show', $recipe->user) }}"
         class="relative z-10 underline hover:text-stone-900">
             {{ $recipe->user->name }}

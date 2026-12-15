@@ -28,7 +28,7 @@ class CategoryRequest extends FormRequest
                         ->contains(fn (string $name) => Str::lower($name) === Str::lower($value));
 
                     if ($taken) {
-                        $fail('This category already exists.');
+                        $fail(__('This category already exists.'));
                     }
                 },
             ],

@@ -1,10 +1,10 @@
-<x-layout title="Notifications">
+<x-layout :title="__('Notifications')">
     <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-semibold">Notifications</h1>
+        <h1 class="text-2xl font-semibold">{{ __('Notifications') }}</h1>
         @if (auth()->user()->unreadNotifications()->exists())
             <form method="POST" action="{{ route('notifications.read') }}">
                 @csrf
-                <button type="submit" class="text-sm text-stone-600 underline hover:text-stone-900">Mark all as read</button>
+                <button type="submit" class="text-sm text-stone-600 underline hover:text-stone-900">{{ __('Mark all as read') }}</button>
             </form>
         @endif
     </div>
@@ -27,7 +27,7 @@
                 </div>
             </li>
         @empty
-            <li class="text-stone-600">No notifications yet.</li>
+            <li class="text-stone-600">{{ __('No notifications yet.') }}</li>
         @endforelse
     </ul>
 

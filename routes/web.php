@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RecipeController;
@@ -14,6 +15,9 @@ use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+// Language switch (guests too)
+Route::post('/locale', LocaleController::class)->name('locale.update');
 
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
 // whereNumber: so /recipes/create (issue #2) doesn't get caught by this route
