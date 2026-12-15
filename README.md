@@ -38,6 +38,34 @@ docker run --rm -it -u $(id -u):$(id -g) -v "$PWD":/app -w /app -p 8000:8000 com
 ```
 </details>
 
+## JSON API
+
+Read-only API under `/api`, authenticated with [Sanctum](https://laravel.com/docs/sanctum) tokens.
+Send `Accept: application/json` with every request.
+
+| Method | URL | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/tokens` | – | Log in with `email`, `password` and an optional `device_name`; returns a token, valid 7 days. Max 5 tries per minute |
+| `DELETE` | `/api/tokens` | token | Log out (revokes the token) |
+| `GET` | `/api/recipes` | – | Paginated recipes; filters `search`, `category`, `quick=1`, `page` |
+| `GET` | `/api/recipes/{id}` | – | One recipe with its ingredients (quantity + unit), steps and reviews |
+| `GET` | `/api/me` | token | The logged-in user |
+| `GET` | `/api/me/meal-plans` | token | Your meal plans from `from` (default today), with their recipes |
+
+All routes are limited to 60 requests per minute (HTTP 429 above that).
+
+```sh
+# log in and keep the token
+TOKEN=$(curl -s -X POST http://localhost:8000/api/tokens \
+  -H "Accept: application/json" -d email=demo@example.com -d password=password \
+  | php -r 'echo json_decode(stream_get_contents(STDIN))->token;')
+
+curl -H "Accept: application/json" "http://localhost:8000/api/recipes?quick=1"
+curl -H "Accept: application/json" http://localhost:8000/api/recipes/1
+curl -H "Accept: application/json" -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/me/meal-plans
+curl -X DELETE -H "Accept: application/json" -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/tokens
+```
+
 ## Project rules
 
 - **No query builder**: everything goes through Eloquent models and relationships.

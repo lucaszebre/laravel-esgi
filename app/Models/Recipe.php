@@ -77,6 +77,18 @@ class Recipe extends Model
         return $this->image_path ? asset('storage/'.$this->image_path) : null;
     }
 
+    /**
+     * Local scope shared by the website (/recipes) and the API (/api/recipes):
+     * Recipe::filter(['search' => 'pasta', 'category' => 2, 'quick' => true]).
+     */
+    public function scopeFilter(Builder $query, array $filters): void
+    {
+        $query
+            ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query->where('title', 'like', "%{$search}%"))
+            ->when($filters['category'] ?? null, fn (Builder $query, $categoryId) => $query->where('category_id', $categoryId))
+            ->when($filters['quick'] ?? false, fn (Builder $query) => $query->quick());
+    }
+
     /** Local scope: Recipe::quick()->get() => recipes ready in $minutes or less. */
     public function scopeQuick(Builder $query, int $minutes = 30): void
     {

@@ -8,4 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+// Delete API tokens that expired more than a day ago (config/sanctum.php: expiration)
+Schedule::command('sanctum:prune-expired --hours=24')->daily();
+
 Schedule::command('meal-plan:reminders')->weeklyOn(0, '18:00');
