@@ -20,19 +20,16 @@ class SendMealPlanReminders extends Command
 
         $this->info(
             'Checking meal plans from '
-            . $weekStart->format('d/m/Y')
-            . ' to '
-            . $weekEnd->format('d/m/Y')
+            .$weekStart->format('d/m/Y')
+            .' to '
+            .$weekEnd->format('d/m/Y')
         );
 
         $dryRun = $this->option('dry-run');
         $count = 0;
 
         User::whereDoesntHave('mealPlans', function ($query) use ($weekStart, $weekEnd) {
-            $query->whereBetween('planned_for', [
-                $weekStart->toDateString(),
-                $weekEnd->toDateString(),
-            ]);
+            $query->whereBetween('planned_for', [$weekStart, $weekEnd]);
         })->chunkById(100, function ($users) use (
             $dryRun,
             $weekStart,
@@ -44,6 +41,7 @@ class SendMealPlanReminders extends Command
 
                 if ($dryRun) {
                     $this->line("- {$user->name} ({$user->email})");
+
                     continue;
                 }
 

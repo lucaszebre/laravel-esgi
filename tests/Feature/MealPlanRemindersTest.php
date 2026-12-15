@@ -21,6 +21,42 @@ class MealPlanRemindersTest extends TestCase
         $this->travelTo(now()->setDate(2026, 12, 15)->setTime(10, 0));
     }
 
+    public function test_users_with_a_meal_on_monday_are_not_notified(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        MealPlan::factory()->for($user)->create([
+            'planned_for' => '2026-12-21',
+        ]);
+
+        $this->artisan('meal-plan:reminders')->assertSuccessful();
+
+        Notification::assertNotSentTo(
+            $user,
+            PlanYourWeekNotification::class
+        );
+    }
+
+    public function test_users_with_a_meal_on_sunday_are_not_notified(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        MealPlan::factory()->for($user)->create([
+            'planned_for' => '2026-12-27',
+        ]);
+
+        $this->artisan('meal-plan:reminders')->assertSuccessful();
+
+        Notification::assertNotSentTo(
+            $user,
+            PlanYourWeekNotification::class
+        );
+    }
+
     public function test_it_notifies_users_without_meal_plans_next_week(): void
     {
         Notification::fake();
@@ -71,7 +107,7 @@ class MealPlanRemindersTest extends TestCase
         ]);
 
         $this->artisan('meal-plan:reminders')
-            ->assertSuccessful();       
+            ->assertSuccessful();
 
         Notification::assertSentTo(
             $user,

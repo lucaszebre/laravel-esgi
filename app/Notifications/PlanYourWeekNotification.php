@@ -31,11 +31,11 @@ class PlanYourWeekNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-        ->subject('Plan your meals for next week!')
-        ->markdown('mail.notifications.plan-your-week', [
-            'notifiable' => $notifiable,
-            'weekStart' => $this->weekStart,
-            'weekEnd' => $this->weekEnd,
-        ]);
+            ->subject('Plan your meals for next week!')
+            ->markdown('mail.notifications.plan-your-week', [
+                'notifiable' => $notifiable,
+                'weekStart' => $this->weekStart,
+                'weekEnd' => $this->weekEnd,
+            ]);
     }
 }
