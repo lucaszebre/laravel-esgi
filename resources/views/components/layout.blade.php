@@ -18,6 +18,16 @@
 
             <div class="flex items-center gap-4 text-sm">
                 @auth
+                    <a
+                        href="{{ route('planner.index') }}"
+                        @class([
+                            'text-sm',
+                            'font-medium text-stone-900' => request()->routeIs('planner.*'),
+                            'text-stone-600 hover:text-stone-900' => ! request()->routeIs('planner.*'),
+                        ])
+                    >
+                        Meal planner
+                    </a>
                     <a href="{{ route('recipes.create') }}" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">New recipe</a>
                     @php($unread = auth()->user()->unreadNotifications()->count())
                     <a href="{{ route('notifications.index') }}" class="relative text-stone-600 hover:text-stone-900" aria-label="Notifications ({{ $unread }} unread)">

@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReviewController;
@@ -27,6 +28,14 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 
+    Route::get('/planner', [MealPlanController::class, 'index'])
+        ->name('planner.index');
+
+    Route::post('/planner', [MealPlanController::class, 'store'])
+        ->name('planner.store');
+
+    Route::delete('/planner/{mealPlan}', [MealPlanController::class, 'destroy'])
+        ->name('planner.destroy');
     // create, store, edit, update, destroy (index + show are public, above)
     Route::resource('recipes', RecipeController::class)->except(['index', 'show']);
 
